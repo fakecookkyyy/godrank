@@ -17,11 +17,13 @@ const hex=h=>h?[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)):null;
 // paint the whole body for one set of muscle colors
 function paint(cols,glow){const {W,H,base,lab}=src,out=new ImageData(new Uint8ClampedArray(base.data),W,H),d=out.data,o=base.data;
   const gl=glow.size?new ImageData(W,H):null,gd=gl?gl.data:null;const C=MUS.map(m=>hex(cols[m])),G=MUS.map(m=>glow.has(m));
-  for(let p=0,i=0;p<lab.length;p++,i+=4){const v=lab[p];if(!v)continue;
+  for(let p=0,i=0;p<lab.length;p++,i+=4){const v=lab[p];
+    if(!v){const r=o[i],g=o[i+1],b=o[i+2],l=.3*r+.59*g+.11*b;if(b>r+7&&l<44)d[i+3]=l<26?0:(l-26)*14;continue}   // the drawing's navy backdrop becomes see-through
+    
     const r=o[i],g=o[i+1],b=o[i+2],lum=.3*r+.59*g+.11*b;
     if(v===255){d[i]=d[i+1]=d[i+2]=lum;continue}
     const mi=((v-1)/6)|0,t=C[mi];
-    if(G[mi]){const q=i;gd[q]=124*.55+lum*.45;gd[q+1]=196*.55+lum*.45;gd[q+2]=255*.55+lum*.45;gd[q+3]=200}
+    if(G[mi]){const q=i;gd[q]=gd[q+1]=gd[q+2]=255*.6+lum*.4;gd[q+3]=200}
     if(!t){d[i]=d[i+1]=d[i+2]=lum;continue} // unranked: plain grey
     const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=(mx-mn)/(mx+1e-6);
     let f=lum/RL[(v-1)%6];f=f<.55?.55:f>1.25?1.25:f;let a=(sat-LO)/(HI-LO);a=a<0?0:a>1?1:a;
@@ -39,7 +41,7 @@ window.bodygraphHit=function(ev){if(!src)return null;const cv=ev.currentTarget,r
 window.bodygraph=function({colorOf=()=>null,glow=new Set(),onTap=''}={}){
   const cols={};MUS.forEach(m=>cols[m]=colorOf(m)||null);const k=key(cols,glow);
   setTimeout(()=>{if(cache.has(k))return fill();load().then(()=>{if(!cache.has(k)){if(cache.size>6)cache.delete(cache.keys().next().value);cache.set(k,paint(cols,glow))}fill()}).catch(()=>{})},0);
-  return `<div style="position:relative;width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#09122a">
+  return `<div style="position:relative;width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden">
     <canvas class="bgraph" data-k="${k.replace(/"/g,'')}" ${onTap?`onclick="${onTap}"`:''} aria-label="Bodygraph" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .15s;${onTap?'cursor:pointer':''}"></canvas>${glow.size?`<canvas class="bgpulse" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;animation:bgpulse 1.8s ease-in-out infinite"></canvas>`:''}</div>`};
-const st=document.createElement('style');st.textContent='@keyframes bgpulse{0%,100%{opacity:.08}50%{opacity:.75}}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='@keyframes bgpulse{0%,100%{opacity:.08}50%{opacity:.45}}';document.head.appendChild(st);
 })();

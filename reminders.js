@@ -29,7 +29,7 @@ window.reminderCode=()=>{const n=N();const times={};S.days.forEach(d=>times[d]=n
   return btoa(JSON.stringify({s:n.sub,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,t:times,e:n.eveOn?n.evening:null}))};
 window.remindCopy=async()=>{const c=reminderCode();try{await navigator.clipboard.writeText(c);toast('Setup code copied. Paste it to Claude.')}catch(e){prompt('Copy this setup code',c)}};
 window.remindersCard=()=>{const n=N(),on=n.on&&n.sub;
-  const sw=(v,f)=>`<button onclick="${f}" style="width:52px;height:30px;border-radius:999px;position:relative;flex:none;background:${v?'linear-gradient(135deg,#9ad3ff,#5b8dff)':'#2a2438'}"><span style="position:absolute;top:3px;${v?'right:3px':'left:3px'};width:24px;height:24px;border-radius:50%;background:#fff"></span></button>`;
+  const sw=(v,f)=>`<button onclick="${f}" style="width:52px;height:30px;border-radius:999px;position:relative;flex:none;background:${v?'var(--c)':'#2c2c31'}"><span style="position:absolute;top:3px;${v?'right:3px':'left:3px'};width:24px;height:24px;border-radius:50%;background:#fff"></span></button>`;
   return `<div class="eyebrow" style="margin:18px 0 8px">Reminders</div>
    <div class="field"><label>Workout reminders</label>${sw(on,on?'remindersOff()':'remindersOn()')}</div>
    ${on?`${S.days.map(d=>`<div class="field"><label>${WD[d]} workout</label><input type="time" value="${n.times[d]||'07:00'}" onchange="S.notif.times[${d}]=this.value;save()"></div>`).join('')}

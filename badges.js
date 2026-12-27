@@ -2,13 +2,13 @@
 // Ladder runs from the 7th Great Power (North God) up to the 1st (Technique God).
 (()=>{
 window.RANKS = [
-  {id:'north',     name:'North God',     jp:'北神', seat:7, hex:'#e8892f', dark:'#6e300a', light:'#ffc98a', lo:1,   hi:143,  tier:1, desc:'The 7th seat. Every ascent starts here. Raw strength, still finding its form.'},
-  {id:'sword',     name:'Sword God',     jp:'剣神', seat:6, hex:'#c3cbd8', dark:'#525b6e', light:'#ffffff', lo:144, hi:286,  tier:2, desc:'The 6th seat. Clean, sharp technique on every rep.'},
-  {id:'death',     name:'Death God',     jp:'死神', seat:5, hex:'#8a55ff', dark:'#1c0848', light:'#dccbff', lo:287, hi:429,  tier:3, desc:'The 5th seat. Stronger than most people in any gym.'},
-  {id:'demon',     name:'Demon God',     jp:'魔神', seat:4, hex:'#ff3d55', dark:'#4d0710', light:'#ff9fab', lo:430, hi:572,  tier:4, desc:'The 4th seat and the first of the upper ranks. The gap from here up is huge.'},
-  {id:'fighting',  name:'Fighting God',  jp:'闘神', seat:3, hex:'#f5c22f', dark:'#7d5000', light:'#fff2ad', lo:573, hi:715,  tier:5, desc:'The 3rd seat. Armor-plated, competition-level strength.'},
-  {id:'dragon',    name:'Dragon God',    jp:'龍神', seat:2, hex:'#38dcbc', dark:'#075a4b', light:'#c9fff3', lo:716, hi:858,  tier:6, desc:'The 2nd seat. Elite strength, measured against the best in the world.'},
-  {id:'technique', name:'Technique God', jp:'技神', seat:1, hex:'#62d2ff', dark:'#164f8f', light:'#efffff', lo:859, hi:1000, tier:7, desc:'The 1st seat. The top of the ladder. Nobody has ever been pushed off it.'},
+  {id:'north',     name:'North God',     jp:'北神', seat:7, hex:'#ff8f3a', dark:'#6e300a', light:'#ffc98a', lo:1,   hi:143,  tier:1, desc:'The 7th seat. Every ascent starts here. Raw strength, still finding its form.'},
+  {id:'sword',     name:'Sword God',     jp:'剣神', seat:6, hex:'#cfe0f5', dark:'#525b6e', light:'#ffffff', lo:144, hi:286,  tier:2, desc:'The 6th seat. Clean, sharp technique on every rep.'},
+  {id:'death',     name:'Death God',     jp:'死神', seat:5, hex:'#9a6bff', dark:'#1c0848', light:'#dccbff', lo:287, hi:429,  tier:3, desc:'The 5th seat. Stronger than most people in any gym.'},
+  {id:'demon',     name:'Demon God',     jp:'魔神', seat:4, hex:'#ff3b4e', dark:'#4d0710', light:'#ff9fab', lo:430, hi:572,  tier:4, desc:'The 4th seat and the first of the upper ranks. The gap from here up is huge.'},
+  {id:'fighting',  name:'Fighting God',  jp:'闘神', seat:3, hex:'#ffc83d', dark:'#7d5000', light:'#fff2ad', lo:573, hi:715,  tier:5, desc:'The 3rd seat. Armor-plated, competition-level strength.'},
+  {id:'dragon',    name:'Dragon God',    jp:'龍神', seat:2, hex:'#2fe0b0', dark:'#075a4b', light:'#c9fff3', lo:716, hi:858,  tier:6, desc:'The 2nd seat. Elite strength, measured against the best in the world.'},
+  {id:'technique', name:'Technique God', jp:'技神', seat:1, hex:'#5cc8ff', dark:'#164f8f', light:'#efffff', lo:859, hi:1000, tier:7, desc:'The 1st seat. The top of the ladder. Nobody has ever been pushed off it.'},
 ];
 
 window.rankFor = function(rating){
@@ -19,204 +19,107 @@ window.rankFor = function(rating){
   return {rank:r, div:['I','II','III'][d], lp};
 };
 
-/* ---- the seven crests, drawn on a 100x100 grid ---- */
-window.EMBLEMS = {
-  north: `<path d="M50 4 L61 27 L50 37 L39 27Z M50 14 L56 27 L50 32 L44 27Z"/>
-    <path d="M47 39 L20 20 L28 47Z M53 39 L80 20 L72 47Z M27 49 L6 41 L24 58Z M73 49 L94 41 L76 58Z"/>
-    <path d="M22 50 L78 50 L50 80Z M35 56 L65 56 L50 71Z"/>
-    <path d="M45 62 H55 V84 H45Z M38 82 H62 V88 H38Z"/><circle cx="50" cy="94" r="4.5"/>`,
-  sword: `<path d="M60 3 C28 32 26 70 76 98 C54 76 48 50 62 27 L67 31 L64 19Z"/>
-    <path d="M54 46 L73 39 L58 55Z M55 61 L77 58 L60 68Z M61 75 L84 76 L67 82Z"/>`,
-  death: `<path d="M28 34 A22 22 0 1 1 72 34 L63 34 A13 13 0 1 0 37 34Z"/><circle cx="50" cy="32" r="6"/>
-    <path d="M45 46 H55 L58 78 L50 95 L42 78Z"/>
-    <path d="M43 52 C30 38 10 46 15 61 C19 72 33 71 35 62 C28 63 25 57 31 54 C36 51 40 55 43 58Z"/>
-    <path d="M57 52 C70 38 90 46 85 61 C81 72 67 71 65 62 C72 63 75 57 69 54 C64 51 60 55 57 58Z"/>
-    <path d="M43 70 C34 74 26 84 32 90 C30 82 38 78 44 78Z M57 70 C66 74 74 84 68 90 C70 82 62 78 56 78Z"/>`,
-  demon: `<path fill-rule="evenodd" d="M10 52 Q50 20 90 52 Q50 82 10 52Z M22 52 Q50 32 78 52 Q50 70 22 52Z"/>
-    <circle cx="50" cy="51" r="11"/><circle cx="50" cy="51" r="5" fill="var(--bgc,#000)"/>
-    <circle cx="8" cy="52" r="5"/><circle cx="92" cy="52" r="5"/>
-    <path d="M47 4 L53 4 L50 26Z M20 14 L25 11 L34 31Z M80 14 L75 11 L66 31Z M6 30 L9 25 L24 38Z M94 30 L91 25 L76 38Z"/>
-    <path d="M47 72 L53 72 L50 97Z M28 76 L33 79 L24 92Z M72 76 L67 79 L76 92Z"/>`,
-  fighting: `<path fill-rule="evenodd" d="M10 36 L50 16 L90 36 L78 42 L78 74 L50 94 L22 74 L22 42Z M32 44 H68 V70 L50 83 L32 70Z"/>
-    <path d="M27 31 L18 10 L40 25Z M73 31 L82 10 L60 25Z"/>
-    <path d="M36 47 H45 L43 75 L36 69Z M64 47 H55 L57 75 L64 69Z M47 47 H53 L54 72 L50 79 L46 72Z"/>`,
-  dragon: `<path d="M14 72 L26 60 L16 55 L32 50 L26 40 L42 42 L44 27 L56 36 L66 14 L70 32 L90 22 L80 41 L96 44 L80 54 L88 68 L70 63 L68 82 L56 70 L50 88 L44 72 L32 82 L34 68Z"/>
-    <path d="M40 50 L54 46 L48 56Z" fill="var(--bgc,#000)"/>`,
-  technique: `<path fill-rule="evenodd" d="M50 10 C60 24 60 40 50 50 C40 40 40 24 50 10Z M50 22 C54 30 54 36 50 41 C46 36 46 30 50 22Z"/>
-    <path d="M44 14 C38 6 30 6 26 11 C33 11 37 15 40 21Z M56 14 C62 6 70 6 74 11 C67 11 63 15 60 21Z"/>
-    <path d="M48 52 C34 36 18 34 4 41 C20 42 33 49 45 58Z M52 52 C66 36 82 34 96 41 C80 42 67 49 55 58Z"/>
-    <path d="M47 58 C32 60 18 69 10 80 C27 72 39 68 48 64Z M53 58 C68 60 82 69 90 80 C73 72 61 68 52 64Z"/>
-    <path d="M45 58 H55 L50 86Z"/>`,
-  pendant: `<path d="M30 8 Q50 30 70 8" fill="none" stroke="currentColor" stroke-width="4"/>
-    <path d="M50 26 L70 50 L50 94 L30 50Z M50 40 L60 52 L50 76 L40 52Z" fill-rule="evenodd"/><circle cx="50" cy="52" r="5"/>`,
+/* ---- badge art: black glass seals ----
+   Each god has its own shape and mechanism, pressed into near-black glass, with the god's crest from the monument in the middle.
+   Everything is asleep (dark, one hairline of light) until godfx.js wakes it. Units are -140..140 around the center. */
+const TAU=Math.PI*2,cl=(x,a,b)=>x<a?a:x>b?b:x;
+const h2=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
+const mix=(a,b,t)=>{const x=h2(a),y=h2(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const al=(h,a)=>h+Math.round(cl(a,0,1)*255).toString(16).padStart(2,'0');
+const qc=(a,c,b,n=20)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [u*u*a[0]+2*u*t*c[0]+t*t*b[0],u*u*a[1]+2*u*t*c[1]+t*t*b[1]]});
+const gon=(n,R,rot=-Math.PI/2)=>Array.from({length:n},(_,i)=>[Math.cos(rot+i*TAU/n)*R,Math.sin(rot+i*TAU/n)*R]);
+const mir=h=>[...h,...h.filter(p=>p[0]!==0).reverse().map(([x,y])=>[-x,y])];
+// round every corner, return a dense outline
+function soft(p,r){const o=[],n=p.length;p.forEach((c,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n],A=[a[0]-c[0],a[1]-c[1]],B=[b[0]-c[0],b[1]-c[1]],la=Math.hypot(...A),lb=Math.hypot(...B),d=Math.min(r,la/2,lb/2);
+  o.push(...qc([c[0]+A[0]/la*d,c[1]+A[1]/la*d],c,[c[0]+B[0]/lb*d,c[1]+B[1]/lb*d],12))});return o}
+const arc=(r0,r1,a0,a1,n=24)=>{const P=(r,a)=>[Math.cos(a)*r,Math.sin(a)*r];return [...Array.from({length:n+1},(_,i)=>P(r1,a0+(a1-a0)*i/n)),...Array.from({length:n+1},(_,i)=>P(r0,a1+(a0-a1)*i/n))]};
+const moon=(R,w)=>{const o=[];for(let i=0;i<=48;i++){const a=-.32+i/48*(Math.PI+.64);o.push([Math.cos(a)*R,Math.sin(a)*R])}for(let i=48;i>=0;i--){const a=-.32+i/48*(Math.PI+.64),q=R-w*Math.pow(Math.sin(i/48*Math.PI),1.5);o.push([Math.cos(a)*q,Math.sin(a)*q])}return o};
+const slash=(o,L,w)=>{const a=-1.0,c=Math.cos(a),s=Math.sin(a),P=(d,q)=>[c*d-s*(q+o),s*d+c*(q+o)];return [...qc(P(-L,0),P(0,-w),P(L,0),16),...qc(P(L,0),P(0,w),P(-L,0),16).slice(1,-1)]};
+const chev=(w,y,h)=>[[-w,y],[0,y+w*.62],[w,y],[w,y+h],[0,y+w*.62+h],[-w,y+h]];
+const feather=(s,x0,y0,x1,y1,w)=>[...qc([x0*s,y0],[(x0+x1)*.62*s,y0+4],[x1*s,y1],12),...qc([x1*s,y1],[(x0+x1)*.42*s,y0-w*.4],[x0*s,y0-w],12).slice(1)];
+// shape = outline, parts = the mechanism (lit one after another), n = how many are lit at division I, II, III
+const SEAL={
+  north:    {shape:soft(gon(6,112),30),z:1.12,y:0,parts:[0,1,2].map(i=>[arc(74,82,Math.PI/2+i*TAU/3-.93,Math.PI/2+i*TAU/3+.93)]),n:[1,2,3]},
+  sword:    {shape:soft(mir([[0,-126],[52,-84],[66,0],[52,84],[0,126]]),22),z:1.18,y:0,parts:[[slash(-44,64,2.6)],[slash(44,64,2.6)],[slash(0,122,3)]],n:[1,2,3]},
+  death:    {shape:gon(120,106),z:.86,y:-4,parts:[[moon(94,13)],[moon(77,9)],[moon(64,6)]],n:[1,2,3]},
+  demon:    {shape:soft([...qc([-128,0],[0,-146],[128,0],30),...qc([128,0],[0,146],[-128,0],30).slice(1,-1)],6),z:.82,y:0,parts:[[arc(53,57,0,TAU-.001,80)],Array.from({length:28},(_,i)=>arc(59.5,64.5,i*TAU/28-.045,i*TAU/28+.045,2)),[[...qc([70,-3],[92,-3],[114,0],8),...qc([114,0],[92,3],[70,3],8)],[...qc([-70,-3],[-92,-3],[-114,0],8),...qc([-114,0],[-92,3],[-70,3],8)]]],n:[1,2,3]},
+  fighting: {shape:soft([[-88,-96],[88,-96],[92,-6],[54,66],[0,112],[-54,66],[-92,-6]],34),z:1.12,y:-26,parts:[[chev(54,31,8)],[chev(40,53,8)],[chev(25,75,8)]],n:[1,2,3]},
+  dragon:   {shape:soft([[0,-128],[100,0],[0,128],[-100,0]],36),z:.98,y:-14,parts:[[1,-1].map(s=>feather(s,3,72,64,24,11)),[1,-1].map(s=>feather(s,3,88,50,49,10)),[1,-1].map(s=>feather(s,3,103,34,72,9))],n:[1,2,3]},
+  technique:{shape:soft(gon(7,114),30),z:1.12,y:0,parts:[...Array(7)].map((_,i)=>[arc(77,87,-Math.PI/2+i*TAU/7-.39,-Math.PI/2+i*TAU/7+.39)]),n:[3,5,7]},
 };
-window.emblem = function(key, size=40, color='currentColor'){
-  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="${color}" style="color:${color}">${EMBLEMS[key]||''}</svg>`;
+const SEATCOL=['technique','dragon','fighting','demon','death','sword','north'].map(id=>RANKS.find(r=>r.id===id).hex);
+const trace=(g,p,k=1)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x*k,y*k):g.moveTo(x*k,y*k));g.closePath()};
+const lin=(g,x0,y0,x1,y1,...s)=>{const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach(([o,c])=>q.addColorStop(o,c));return q};
+const radial=(g,x,y,r,...s)=>{const q=g.createRadialGradient(x,y,0,x,y,r);s.forEach(([o,c])=>q.addColorStop(o,c));return q};
+// one clean stroke with a gradient along it; box = bounds of the outline
+const box=p=>{const x=p.map(q=>q[0]),y=p.map(q=>q[1]);return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
+function rim(g,p,w,...st){const [x0,y0,x1,y1]=box(p),[dir,...s]=st;g.lineWidth=w;trace(g,p);g.strokeStyle=dir==='down'?lin(g,0,y0,0,y1,...s):lin(g,x1,y0,x0+(x1-x0)*.2,y1,...s);g.stroke()}
+const partCol=(r,i)=>r.id==='technique'?SEATCOL[i]:r.hex;
+const LAYER={
+  // sleeping seal: body, faint edge, everything only pressed in
+  base(g,A,r,lod){const S=A.shape,ys=S.map(p=>p[1]),t=Math.min(...ys),b=Math.max(...ys);
+    g.save();g.shadowColor='#000000';g.shadowBlur=18*g.k;g.shadowOffsetY=7*g.k;trace(g,S);g.fillStyle='#08080a';g.fill();g.restore();
+    trace(g,S);g.fillStyle=lin(g,0,t,0,b,[0,'#1c1d20'],[.45,'#101113'],[1,'#0a0a0c']);g.fill();
+    g.save();trace(g,S);g.clip();g.fillStyle=lin(g,-90,t,30,30,[0,'#ffffff16'],[1,'#ffffff00']);g.beginPath();g.moveTo(-150,t);g.lineTo(28,t);g.lineTo(-52,b);g.lineTo(-150,b);g.fill();
+    g.fillStyle=lin(g,0,b-34,0,b,[0,'#00000000'],[1,'#00000066']);g.fillRect(-150,b-34,300,34);g.restore();
+    if(!lod)A.parts.forEach(q=>q.forEach(p=>{trace(g,p);g.fillStyle='#070708';g.fill();rim(g,p,.7,'down',[0,'#ffffff0c'],[1,'#ffffff30'])}));
+    this.press(g,A,r,lod);
+    rim(g,S,lod?2.4:1.3,'diag',[0,'#ffffff70'],[.45,'#ffffff20'],[1,'#ffffff24'])},
+  press(g,A,r,lod){const c=crestPath(r.id);g.save();g.translate(0,A.y);g.scale(A.z,A.z);g.fillStyle='#050506';g.fill(c,'evenodd');g.strokeStyle=lin(g,-20,-50,30,50,[0,'#ffffff12'],[.6,'#ffffff30'],[1,'#ffffff55']);g.lineWidth=(lod?1.6:.8)/A.z;g.stroke(c);g.restore()},
+  // light welling up from the bottom edge
+  glow(g,A,r){const b=Math.max(...A.shape.map(p=>p[1]));g.save();trace(g,A.shape);g.clip();g.translate(0,b);g.scale(1,.62);g.fillStyle=radial(g,0,8,150,[0,al(mix(r.hex,'#ffffff',.18),.72)],[.3,al(r.hex,.36)],[.65,al(r.hex,.1)],[1,al(r.hex,0)]);g.fillRect(-160,-240,320,260);g.restore()},
+  // lit border: white where the light hits, the god's color underneath
+  edge(g,A,r,lod){const c=mix(r.hex,'#ffffff',.3);g.save();g.shadowColor=r.hex;g.shadowBlur=9*g.k;rim(g,A.shape,lod?2.8:1.7,'down',[0,al(c,0)],[.5,al(c,.04)],[.82,al(c,.55)],[1,c]);g.restore();rim(g,A.shape,lod?2:1.25,'diag',[0,'#ffffff'],[.28,'#ffffffa0'],[.55,'#ffffff18'],[1,'#ffffff00'])},
+  // a soft beam from the upper right, like a lamp behind the glass
+  cone(g,A){const [,y0,x1,y1]=box(A.shape),X=x1+16,Y=y0+(y1-y0)*.3,a=2.72;g.save();trace(g,A.shape);g.clip();g.translate(X,Y);g.rotate(a);
+    const q=document.createElement('canvas');q.width=q.height=128;const c=q.getContext('2d'),im=c.createImageData(128,128);   // smooth falloff along and across the beam
+    for(let y=0;y<128;y++)for(let x=0;x<128;x++){const d=x/128,w=(y-64)/64/(.14+d*.72),v=Math.max(0,1-w*w),k=(y*128+x)*4;im.data[k]=im.data[k+1]=im.data[k+2]=255;im.data[k+3]=v*v*Math.pow(1-d,2.3)*150}
+    c.putImageData(im,0,0);g.drawImage(q,0,-75,190,150);g.restore()},
+  crest(g,A,r,lod){const c=crestPath(r.id);g.save();g.translate(0,A.y);g.scale(A.z,A.z);g.shadowColor=r.hex;const f=lin(g,18,-50,-10,50,[0,mix(r.hex,'#ffffff',.82)],[.42,mix(r.hex,'#ffffff',.34)],[1,r.hex]);g.fillStyle=f;for(const b of lod?[7]:[22,9]){g.shadowBlur=b*g.k;g.fill(c,'evenodd')}g.shadowBlur=0;if(lod){g.strokeStyle=f;g.lineWidth=2.2;g.stroke(c)}else{g.strokeStyle=lin(g,24,-50,-14,34,[0,'#ffffffee'],[.5,'#ffffff40'],[1,'#ffffff00']);g.lineWidth=.9/A.z;g.stroke(c)}g.restore()},
+  // second and third outline for divisions II and III
+  echo(g,A,r,lod,i){const k=1.075+.065*i;const c=mix(r.hex,'#ffffff',.3);rim(g,A.shape.map(([x,y])=>[x*k,y*k]),lod?1.8:1,'down',[0,al(c,.5-.15*i)],[.4,al(c,.1)],[1,al(c,.75-.2*i)])},
 };
+function part(g,A,r,i){const c=partCol(r,i);g.save();g.shadowColor=c;for(const p of A.parts[i]){trace(g,p);const ys=p.map(q=>q[1]);g.fillStyle=lin(g,20,Math.min(...ys),-10,Math.max(...ys)+1,[0,mix(c,'#ffffff',.6)],[1,c]);g.shadowBlur=11*g.k;g.fill();g.shadowBlur=0;rim(g,p,.8,'down',[0,'#ffffffa0'],[.5,'#ffffff20'],[1,'#ffffff00'])}g.restore()}
+const SPAN=280,lcache={};
+// one layer as a px x px canvas; 'all' = the whole seal awake at division lv; i = part or echo number
+window.badgeLayer=function(r,layer,px,lod=false,i=0){
+  const key=[r.id,layer,px,lod,i].join();if(lcache[key])return lcache[key];
+  const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d'),A=SEAL[r.id],k=px/SPAN*(lod?1.08:1);g.k=k;
+  g.setTransform(k,0,0,k,px/2,px/2);g.lineJoin='round';
+  if(layer==='part')part(g,A,r,i);
+  else if(layer==='all'){for(let e=1;e<i;e++)LAYER.echo(g,A,r,lod,e-1);LAYER.base(g,A,r,lod);g.globalCompositeOperation='lighter';LAYER.glow(g,A,r);if(!lod||px>140)LAYER.cone(g,A);LAYER.edge(g,A,r,lod);g.globalCompositeOperation='source-over';for(let p=0;p<A.n[i-1];p++)part(g,A,r,p);LAYER.crest(g,A,r,lod)}
+  else LAYER[layer](g,A,r,lod,i);
+  return lcache[key]=c;
+};
+window.SEAL=SEAL;window.SEAL_SPAN=SPAN;window.SEATCOL=SEATCOL;
 
-/* ---- badges ---- */
-let _bid = 0;
-const hexPts=(cx,cy,R)=>Array.from({length:6},(_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
-const P=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-
-function feathers(id, n, len, rise, tipCol){
-  // broad layered blades sweeping out from the hex flanks, top feather longest
-  let out='';
-  for(const s of [-1,1]){
-    for(let i=n-1;i>=0;i--){
-      const ax=64+s*24, ay=50+i*9;
-      const L=len*(1-i*0.16), r=rise*(1-i*0.35);
-      const tx=ax+s*L, ty=ay-r;
-      const w=7.5-i*0.5;
-      const d=`M${ax} ${ay-w} C${ax+s*L*0.45} ${ay-w-r*0.55} ${tx-s*L*0.18} ${ty-3} ${tx} ${ty} C${tx-s*L*0.2} ${ty+w*0.9} ${ax+s*L*0.4} ${ay+w*0.8} ${ax} ${ay+w}Z`;
-      out+=`<path d="${d}" fill="url(#${id}f)" stroke="${tipCol}" stroke-width="1" stroke-opacity=".55"/>`+
-           `<path d="M${ax} ${ay-w} C${ax+s*L*0.45} ${ay-w-r*0.55} ${tx-s*L*0.18} ${ty-3} ${tx} ${ty}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>`;
-    }
-  }
-  return out;
-}
-function thorns(id){
-  // jagged dark wings for the Demon God tier (Titan style)
-  let o='';
-  for(const s of [-1,1]){
-    const x=v=>64+s*v;
-    o+=`<path d="M${x(28)} 54 C${x(44)} 40 ${x(52)} 30 ${x(58)} 14 L${x(54)} 30 C${x(60)} 26 ${x(64)} 22 ${x(62)} 12 C${x(70)} 30 ${x(60)} 44 ${x(48)} 52 C${x(58)} 50 ${x(64)} 56 ${x(62)} 68 C${x(56)} 58 ${x(48)} 58 ${x(40)} 62 C${x(48)} 66 ${x(52)} 74 ${x(48)} 84 C${x(44)} 72 ${x(38)} 68 ${x(30)} 68Z" fill="url(#${id}t)" stroke="#ff3d55" stroke-width="1" stroke-opacity=".7"/>`;
-  }
-  return o;
-}
-
-
-/* ---- per-tier glow & animation (SVG SMIL, so it works anywhere the SVG is inlined) ---- */
-const AN=(attr,vals,dur,extra='')=>`<animate attributeName="${attr}" values="${vals}" dur="${dur}s" repeatCount="indefinite" ${extra}/>`;
-const SPIN=(dur,from=0,to=360,c='0 0')=>`<animateTransform attributeName="transform" type="rotate" from="${from} ${c}" to="${to} ${c}" dur="${dur}s" repeatCount="indefinite"/>`;
-function rnd(seed){let x=Math.sin(seed)*1e4;return x-Math.floor(x)}
-function sparkle(x,y,sz,col,dur,begin){
-  return `<g transform="translate(${x} ${y})"><path d="M0 -${sz} L${sz*.22} -${sz*.22} L${sz} 0 L${sz*.22} ${sz*.22} L0 ${sz} L-${sz*.22} ${sz*.22} L-${sz} 0 L-${sz*.22} -${sz*.22}Z" fill="${col}" opacity="0">
-   ${AN('opacity','0;1;0',dur,`begin="${begin}s"`)}<animateTransform attributeName="transform" type="scale" values=".2;1.1;.2" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></path></g>`;
-}
-function particle(x0,y0,x1,y1,rad,col,dur,begin,glowId){
-  return `<circle r="${rad}" fill="${col}" ${glowId?`filter="url(#${glowId})"`:''} opacity="0">
-   <animate attributeName="cx" values="${x0};${x1}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>
-   <animate attributeName="cy" values="${y0};${y1}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>
-   <animate attributeName="opacity" values="0;1;.8;0" keyTimes="0;.15;.7;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle>`;
-}
-function fxLayers(id,r,outer){
-  const t=r.tier,h=r.hex,l=r.light,k=r.dark;
-  const glowCol={1:'#ff9a3d',2:'#e8f1ff',3:'#9a5cff',4:'#ff4a1c',5:'#ffd54a',6:'#3dffd2',7:'#9fe8ff'}[t];
-  let defs=`<filter id="${id}bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${t>=5?9:7}"/></filter>
-    <filter id="${id}sb" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.6"/></filter>
-    <clipPath id="${id}cl"><polygon points="${P(outer)}"/></clipPath>
-    <linearGradient id="${id}gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${t===7?.95:.75}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
-  // soft pulsing glow behind every badge
-  let under=`<g filter="url(#${id}bl)"><polygon points="${P(outer)}" fill="${glowCol}" transform="translate(64 64) scale(${t>=5?1.18:1.08}) translate(-64 -64)">${AN('opacity',t>=5?'.55;1;.55':'.35;.75;.35',t===4?1.4:2.8)}</polygon></g>`;
-  // metallic glint sweeping across the hex
-  const glintDur={1:3.6,2:2.6,3:4,4:3.4,5:2.8,6:3,7:2.2}[t];
-  let over=`<g clip-path="url(#${id}cl)"><rect x="-60" y="-20" width="${t===2?14:20}" height="170" fill="url(#${id}gl)" transform="rotate(24 64 64)">${AN('x','-60;-60;160',glintDur,'keyTimes="0;.55;1"')}</rect></g>`;
-  let shake='';
-
-  if(t===1){ over+=sparkle(92,40,5,'#ffe2b0',2.4,.6); }
-  if(t===2){ over+=sparkle(38,38,6,'#fff',1.9,0)+sparkle(94,84,4.5,'#fff',1.9,1); }
-  if(t===3){ // dark void vortex behind
-    defs+=`<radialGradient id="${id}vd"><stop offset="0" stop-color="#05010d" stop-opacity="1"/><stop offset=".55" stop-color="#1a0640" stop-opacity=".95"/><stop offset=".8" stop-color="#7a3dff" stop-opacity=".55"/><stop offset="1" stop-color="#7a3dff" stop-opacity="0"/></radialGradient>`;
-    let arms='';for(let i=0;i<5;i++)arms+=`<path d="M0 0 C18 -8 36 2 46 24" fill="none" stroke="#b48cff" stroke-width="${2.4-i*.25}" stroke-linecap="round" opacity=".7" transform="rotate(${i*72})"/>`;
-    under=`<g transform="translate(64 64)"><circle r="60" fill="url(#${id}vd)">${AN('r','56;62;56',3)}</circle><g>${arms}${SPIN(7,360,0)}</g><g opacity=".5" transform="scale(.6)">${arms}${SPIN(4.5)}</g></g>`+under;
-    for(let i=0;i<5;i++){const a=rnd(i+3)*6.28;over+=particle(64+Math.cos(a)*52,64+Math.sin(a)*52,64,64,1.6,'#d6c2ff',2.2,i*.45,`${id}sb`);}
-    over+=sparkle(40,46,5,'#e9dcff',2.6,.4);
-  }
-  if(t===4){ // fire licking up behind, embers rising, lava dripping
-    defs+=`<linearGradient id="${id}fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a00"/><stop offset=".45" stop-color="#ff7a00"/><stop offset=".8" stop-color="#ffd23a" stop-opacity=".9"/><stop offset="1" stop-color="#fff2a0" stop-opacity="0"/></linearGradient>`;
-    let fl='';[[34,26,1.0],[48,40,.8],[64,46,.9],[80,40,.75],[94,26,.95],[24,16,1.1],[104,16,1.05]].forEach(([x,hgt,d],i)=>{
-      fl+=`<g transform="translate(${x} 56)"><path d="M-9 0 Q-12 -${hgt*.5} 0 -${hgt} Q12 -${hgt*.5} 9 0Z" fill="url(#${id}fl)" opacity=".9">
-        <animateTransform attributeName="transform" type="scale" values="1 1;1.1 1.3;.9 .85;1 1" dur="${d}s" repeatCount="indefinite"/></path></g>`;});
-    under=`<g filter="url(#${id}sb)">${fl}</g>`+under;
-    for(let i=0;i<7;i++){const x=30+rnd(i+1)*68;over+=particle(x,50,x+(rnd(i+9)-.5)*24,-6,1.4+rnd(i)*1,i%2?'#ffb03a':'#ff5a1f',1.6+rnd(i+4),i*.3,`${id}sb`);}
-    for(let i=0;i<2;i++){const x=58+i*12;over+=particle(x,104,x,124,1.8,'#ff4a1c',1.8,i*.9,`${id}sb`);}
-  }
-  if(t===5){ // angelic gold: rotating light rays, halo, rising light motes
-    defs+=`<radialGradient id="${id}ry"><stop offset=".2" stop-color="#fff4c2" stop-opacity=".9"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>`;
-    let rays='';for(let i=0;i<12;i++)rays+=`<path d="M-3 0 L0 -70 L3 0Z" fill="url(#${id}ry)" transform="rotate(${i*30})"/>`;
-    under=`<g transform="translate(64 64)" opacity=".75"><g>${rays}${SPIN(14)}</g></g>`+under;
-    over+=`<ellipse cx="64" cy="14" rx="20" ry="5" fill="none" stroke="#fff1a8" stroke-width="2.4" filter="url(#${id}sb)">${AN('opacity','.5;1;.5',2.2)}</ellipse><ellipse cx="64" cy="14" rx="20" ry="5" fill="none" stroke="#fffbe6" stroke-width="1.2"/>`;
-    for(let i=0;i<6;i++){const x=24+rnd(i+2)*80;over+=particle(x,96,x+(rnd(i+7)-.5)*14,20,1.6,'#fff6c8',2.6,i*.45,`${id}sb`);}
-    over+=sparkle(30,40,6,'#fff',2,.2)+sparkle(100,46,5,'#fff',2,1.1);
-  }
-  if(t===6){ // jade ember spirit: glowing void feathers falling from the wings
-    for(let i=0;i<6;i++){const side=i%2?1:-1,x=64+side*(36+rnd(i+1)*22),y=44+rnd(i+5)*14,d=2.6+rnd(i+3)*1.2;
-      over+=`<g opacity="0"><path d="M0 -6 C4 -2 4 3 0 7 C-4 3 -4 -2 0 -6Z" fill="#021a15" stroke="#5fffe0" stroke-width="1.2" filter="url(#${id}sb)"/><path d="M0 -6 C4 -2 4 3 0 7 C-4 3 -4 -2 0 -6Z" fill="#031d18" stroke="#c9fff3" stroke-width=".6"/>
-        <animateTransform attributeName="transform" type="translate" values="${x} ${y};${x+side*8} ${y+30};${x-side*4} ${y+62}" dur="${d}s" begin="${i*.55}s" repeatCount="indefinite"/>
-        ${AN('opacity','0;1;1;0',d,`keyTimes="0;.12;.7;1" begin="${i*.55}s"`)}</g>`;}
-    for(let i=0;i<5;i++){const x=34+rnd(i+11)*60;over+=particle(x,80,x+(rnd(i)-.5)*20,10,1.3,i%2?'#ffb070':'#7affe4',2.2,i*.5,`${id}sb`);}
-  }
-  if(t===7){ // extreme crystal: prismatic glint, sparkles, and a periodic strike that crystal shards repel
-    defs=defs.replace(`<stop offset=".5" stop-color="#fff" stop-opacity=".95"/>`,`<stop offset=".35" stop-color="#ffd6f6" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".65" stop-color="#c6f4ff" stop-opacity=".8"/>`);
-    const T=3.6, kt='0;.62;.66;.7;.74;.78;1';
-    shake=`<animateTransform attributeName="transform" type="translate" values="0 0;0 0;-3 2;3 -2;-1.5 1;0 0;0 0" keyTimes="${kt}" dur="${T}s" repeatCount="indefinite"/>`;
-    const shard=hexPts(64,64,44), shard2=hexPts(64,64,52);
-    let shards='';for(let i=0;i<6;i++)shards+=`<polygon points="${P([shard[i],shard[(i+1)%6],shard2[(i+1)%6],shard2[i]])}" fill="#bff3ff" fill-opacity=".35" stroke="#fff" stroke-width="1.2"/>`;
-    over+=`<path d="M128 -6 L100 30 L108 32 L80 58" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" filter="url(#${id}sb)" opacity="0">${AN('opacity','0;0;1;0;0',T,'keyTimes="0;.6;.65;.7;1"')}</path>
-      <circle cx="80" cy="54" r="6" fill="#fff" opacity="0" filter="url(#${id}sb)">${AN('opacity','0;0;1;0;0',T,'keyTimes="0;.62;.66;.72;1"')}${AN('r','4;4;14;22;22',T,'keyTimes="0;.62;.66;.72;1"')}</circle>
-      <g opacity="0">${shards}${AN('opacity','0;0;1;.8;0;0',T,'keyTimes="0;.64;.68;.78;.9;1"')}</g>
-      <circle cx="64" cy="64" r="36" fill="none" stroke="#dff8ff" stroke-width="2.5" opacity="0">${AN('r','36;36;36;74;74',T,'keyTimes="0;.66;.67;.85;1"')}${AN('opacity','0;0;.9;0;0',T,'keyTimes="0;.66;.67;.85;1"')}</circle>`;
-    over+=sparkle(28,30,7,'#fff',1.6,0)+sparkle(102,92,6,'#ffe9a8',1.6,.5)+sparkle(100,24,5,'#c6f4ff',1.6,1)+sparkle(26,96,5,'#fff',1.6,1.3);
-  }
-  return {defs,under,over,shake};
-}
-
-window.badge = function(r, size=56, anim=size>=48){
-  const id='b'+(_bid++), t=r.tier, h=r.hex, k=r.dark, l=r.light;
-  const cx=64, cy=64, R=t===1?36:33;
-  const outer=hexPts(cx,cy,R), inner=hexPts(cx,cy,R-8);
-  // bevel facets, lit from the top-left
-  const shade=[.55,.15,-.35,-.55,-.2,.35];
-  let bevel='';
-  for(let i=0;i<6;i++){
-    const a=outer[i],b=outer[(i+1)%6],c=inner[(i+1)%6],d=inner[i];
-    const s=shade[i], col=s>0?l:k;
-    bevel+=`<polygon points="${P([a,b,c,d])}" fill="${h}"/><polygon points="${P([a,b,c,d])}" fill="${col}" opacity="${Math.abs(s)}"/>`;
-  }
-  // gem facets inside
-  const g=hexPts(cx,cy,R-8), gi=hexPts(cx,cy,(R-8)*0.45);
-  let gem='';
-  for(let i=0;i<6;i++){
-    const s=[.5,.25,-.25,-.45,-.15,.3][i];
-    gem+=`<polygon points="${P([g[i],g[(i+1)%6],gi[(i+1)%6],gi[i]])}" fill="${s>0?'#fff':k}" opacity="${Math.abs(s)*0.55}"/>`;
-  }
-  let back='', front='';
-  if(t===2){ // small side fins (Silver)
-    for(const s of [-1,1]) back+=`<path d="M${cx+s*28} 56 L${cx+s*44} 50 L${cx+s*38} 64 L${cx+s*44} 72 L${cx+s*28} 72Z" fill="url(#${id}f)" stroke="${k}" stroke-width="1"/>`;
-  }
-  if(t===3) back=feathers(id,2,30,10,k);
-  if(t===4){ back=thorns(id);
-    for(const s of [-1,1]) front+=`<path d="M${cx+s*14} 36 C${cx+s*20} 22 ${cx+s*30} 16 ${cx+s*40} 16 C${cx+s*30} 22 ${cx+s*26} 30 ${cx+s*24} 40Z" fill="${k}" stroke="${h}" stroke-width="1.2"/>`; }
-  if(t===5) back=feathers(id,3,40,16,k);
-  if(t===6){ back=feathers(id,4,46,22,k);
-    for(const s of [-1,1]) front+=`<path d="M${cx+s*10} 34 C${cx+s*14} 18 ${cx+s*24} 10 ${cx+s*34} 6 C${cx+s*28} 16 ${cx+s*24} 26 ${cx+s*22} 38Z" fill="url(#${id}f)" stroke="${k}" stroke-width="1"/>`; }
-  if(t===7){ back=`<circle cx="${cx}" cy="${cy}" r="56" fill="url(#${id}halo)"/>`+feathers(id,5,52,28,'#d9a520')+
-      `<path d="M104 4 L84 44 L94 44 L72 78 L80 50 L70 50Z" fill="#ffd34d" stroke="#fff6c2" stroke-width="1.2"/>`+
-      `<path d="M30 112 L42 92 L38 104 L50 96Z" fill="#ffd34d" opacity=".9"/>`;
-    front=`<path d="M${cx-12} 30 L${cx-6} 22 L${cx} 30 L${cx+6} 22 L${cx+12} 30 L${cx+10} 34 H${cx-10}Z" fill="#ffd34d" stroke="#8a5a00" stroke-width="1"/>`; }
-  // tail ribbon under the hex for tiers 3+
-  const tail = t>=3 ? `<path d="M${cx-11} ${cy+R-6} H${cx+11} V${cy+R+12} L${cx} ${cy+R+6} L${cx-11} ${cy+R+12}Z" fill="${k}" stroke="${h}" stroke-width="1.2"/>` : '';
-  const trim = t===7 ? `<polygon points="${P(outer)}" fill="none" stroke="#ffd34d" stroke-width="2.4"/>` : '';
-  const emSize=t===1?46:42;
-  const F=anim?fxLayers(id,r,outer):{defs:'',under:'',over:'',shake:''};
-  return `<svg viewBox="-14 -10 156 156" width="${size}" height="${size}" class="bdg" overflow="visible" aria-label="${r.name}">
-  <defs>
-   <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${h}"/><stop offset="1" stop-color="${k}"/></linearGradient>
-   <linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0308"/><stop offset=".6" stop-color="#6b0a18"/><stop offset="1" stop-color="#14020a"/></linearGradient>
-   <radialGradient id="${id}g" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${h}"/><stop offset="1" stop-color="${k}"/></radialGradient>
-   <radialGradient id="${id}halo"><stop offset=".4" stop-color="${h}" stop-opacity=".45"/><stop offset="1" stop-color="${h}" stop-opacity="0"/></radialGradient>
-   ${F.defs}
-  </defs>
-  ${F.under}<g>${F.shake}
-  ${back}${tail}
-  <polygon points="${P(outer)}" fill="${k}" transform="translate(0 3)" opacity=".7"/>
-  ${bevel}
-  <polygon points="${P(inner)}" fill="url(#${id}g)"/>${gem}
-  <polygon points="${P(outer)}" fill="none" stroke="${k}" stroke-width="1.5"/>${trim}
-  <g transform="translate(${cx-emSize/2} ${cy-emSize/2+1}) scale(${emSize/100})" fill="${k}" opacity=".55" style="--bgc:${h}"><g transform="translate(2 3)">${EMBLEMS[r.id]}</g></g>
-  <g transform="translate(${cx-emSize/2} ${cy-emSize/2+1}) scale(${emSize/100})" fill="#fff" style="--bgc:${h}">${EMBLEMS[r.id]}</g>
-  ${front}${F.over}</g></svg>`;
+/* ---- flat one-color crests (Seven Powers monument and seats) ---- */
+const PENDANT=`<path d="M30 8 Q50 30 70 8" fill="none" stroke="currentColor" stroke-width="4"/>
+  <path d="M50 26 L70 50 L50 94 L30 50Z M50 40 L60 52 L50 76 L40 52Z" fill-rule="evenodd"/><circle cx="50" cy="52" r="5"/>`;
+/* ---- the crests of the Seven Great Powers, redrawn after the motifs on the monuments ----
+   c = [center x, center y, scale]; one = drawn once, half = right side, mirrored for the left */
+const CREST={
+  technique:{c:[115,98,.53],one:'M115 48Q124 60 118 72L132 84L115 104L98 84L112 72Q106 60 115 48ZM115 57Q111 64 115 70Q119 64 115 57ZM115 77L106 85L115 96L124 85Z',
+    half:'M130 44Q142 52 155 42Q150 52 142 56Q142 69 133 75Q123 73 120 64Q129 66 132 58Q133 50 130 44ZM122 117Q138 113 142 99Q135 82 157 64Q152 80 163 84Q180 62 209 82Q190 82 182 92Q176 105 158 106Q144 119 122 117ZM127 121Q152 110 176 111Q190 104 207 117Q190 114 184 119Q176 116 160 120Q144 126 127 121ZM122 129Q150 124 170 132Q178 145 197 156Q178 153 172 149Q162 151 156 143Q144 133 122 129Z'},
+  dragon:{c:[350,103,.62],one:'M304 104Q299 88 308 74Q318 64 340 66Q356 48 384 29Q380 42 386 46Q400 44 412 56Q420 66 429 79Q408 72 392 80Q380 72 366 76L352 88Q344 92 330 90L318 100ZM288 48Q293 66 286 78Q282 90 288 100L298 112Q286 112 280 126Q284 108 274 92Q272 84 282 74Q288 64 288 48ZM306 110Q330 108 344 100L336 96L356 94Q372 82 392 86Q414 100 419 142Q404 114 386 112Q368 122 340 110Q322 118 306 110ZM288 110Q300 122 320 119Q331 122 328 140Q340 135 346 127Q344 144 350 150Q357 154 368 151Q356 163 346 160Q348 170 340 177Q330 160 308 158Q302 150 304 140L312 146Q316 134 304 130Q292 134 288 128Z'},
+  fighting:{c:[116,308,.6],one:'M116 280Q122 300 119 340L116 375L113 340Q110 300 116 280Z',
+    half:'M116 253Q124 240 142 245Q134 250 134 256Q150 276 199 286Q190 292 187 304Q166 284 142 278Q124 268 116 263ZM123 276Q134 286 148 283Q139 294 140 318Q129 330 125 353Q119 320 123 276ZM161 303Q166 330 147 347Q136 353 128 370Q125 337 144 322Q157 316 161 303ZM149 327Q136 336 134 351Q147 342 149 327ZM152 292Q161 295 167 306Q163 330 168 366L146 370Q158 353 160 336Q162 314 152 292Z'},
+  demon:{c:[344,311,.53],one:'M344 219Q357 240 344 261Q331 240 344 219ZM344 349Q355 376 344 404Q333 376 344 349ZM257 296Q256 313 272 309Q286 305 300 291Q320 279 344 279Q368 279 388 291Q402 305 416 309Q432 313 431 296Q428 287 420 291Q423 300 415 298Q392 265 344 265Q296 265 273 298Q265 300 268 291Q260 287 257 296ZM301 313Q326 318 344 331Q362 318 387 313Q366 326 344 346Q322 326 301 313ZM330 317Q320 308 324 296Q330 284 344 284Q358 284 364 296Q368 308 358 317Q361 305 356 299Q351 293 344 293Q337 293 332 299Q327 305 330 317ZM344 300A6 6 0 1 0 344.1 300Z',
+    half:'M371 265Q379 247 402 245Q395 265 371 265ZM403 333Q419 335 427 351Q410 351 403 333ZM377 343Q391 353 393 370Q379 363 377 343Z'},
+  death:{c:[116,518,.6],one:'M76 478Q76 440 116 440Q156 440 156 478Q154 490 143 495Q148 488 146 476Q144 454 116 454Q88 454 86 476Q84 488 89 495Q78 490 76 478ZM98 484Q96 464 116 464Q136 464 134 484Q132 494 123 497Q128 488 126 482Q124 474 116 474Q108 474 106 482Q104 488 109 497Q100 494 98 484ZM116 524Q121 540 128 546Q121 556 120 572L127 578L116 599L105 578L112 572Q111 556 104 546Q111 540 116 524Z',
+    half:'M123 513Q140 498 158 491Q168 500 198 519Q180 514 172 519Q164 505 150 511Q138 515 123 513ZM127 541Q140 515 164 517Q182 521 195 542Q186 552 176 565Q158 567 143 552Q156 556 168 550Q176 542 166 532Q150 526 127 541ZM127 556Q140 572 156 568Q166 576 188 576Q170 582 164 589Q156 581 146 581Q133 578 127 556Z'},
+  sword:{c:[352,516,.57],one:'M326 432Q331 470 326 500Q330 530 348 528Q351 518 346 510Q357 524 361 542Q372 550 378 539Q387 545 387 552Q380 566 394 576Q400 578 402 569Q409 588 424 599Q400 597 384 591Q390 582 376 570Q366 564 360 570L354 573Q330 567 308 541Q290 520 290 500Q296 490 302 490Q300 474 308 461Q310 474 314 470Q319 456 326 432ZM321 484Q308 510 330 541Q342 555 354 557Q331 536 326 512Q321 500 321 484Z'},
+  north:{c:[235,428,.295],one:'M235 392L246 412Q240 440 241 470Q241 520 246 545L235 589L224 545Q229 520 229 470Q230 440 224 412Z',
+    half:'M239 268Q246 300 280 338L264 361L288 361L283 372L305 385L262 378L245 391Q250 372 261 352Q242 322 239 268ZM269 302Q318 318 372 308L351 342L347 357L325 391L310 391L326 330Q296 327 269 302ZM250 453Q249 398 290 395Q325 394 352 404Q300 403 277 419Q259 432 263 450Q257 459 250 453ZM337 412Q319 428 319 440L325 448L315 452L319 472L303 463Q273 457 265 500Q262 530 271 540L256 557Q242 520 246 490Q250 450 285 447Q308 440 316 424Z'},
+};
+const crestP={};
+// the crest as a path in a -50..50 box
+window.crestPath=function(id){if(crestP[id])return crestP[id];const {c:[x,y,s],one,half}=CREST[id],p=new Path2D(),m=k=>new DOMMatrix([s*k,0,0,s,-x*s*k,-y*s]);
+  if(one)p.addPath(new Path2D(one),m(1));if(half){p.addPath(new Path2D(half),m(1));p.addPath(new Path2D(half),m(-1))}return crestP[id]=p};
+window.emblem=function(key,size=40,color='currentColor'){
+  const C=CREST[key];let b=PENDANT;
+  if(C){const [x,y,s]=C.c,t=k=>`transform="translate(50 50) scale(${s*k} ${s}) translate(${-x} ${-y})"`;b=(C.one?`<path fill-rule="evenodd" d="${C.one}" ${t(1)}/>`:'')+(C.half?`<path fill-rule="evenodd" d="${C.half}" ${t(1)}/><path fill-rule="evenodd" d="${C.half}" ${t(-1)}/>`:'')}
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="${color}" style="color:${color}">${b}</svg>`;
 };
 
 /* ---- ranked bodygraph (front + back), Liftoff-style light figure ---- */

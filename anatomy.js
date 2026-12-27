@@ -54,7 +54,7 @@ function focusBox(g){const rs=GROUP[g]||[];const front=rs.some(r=>r.startsWith('
 window.anatomy=function({colorOf=()=>null,glow=new Set(),view='both',height=360,src='assets/anatomy.jpg',focus=null}={}){
   const id='an'+(uid++);const fb=focus&&focusBox(focus);if(fb)view=fb.view;
   const vb=fb?fb.vb:view==='front'?'290 10 450 1110':view==='back'?'955 10 450 1110':'280 10 1150 1110';
-  const glowEl=d=>`<path d="${d}" fill-rule="evenodd" fill="#7cc4ff" fill-opacity=".18" stroke="#7cc4ff" stroke-width="7" filter="url(#${id}g)"><animate attributeName="opacity" values=".35;1;.35" dur="1.8s" repeatCount="indefinite"/></path><path d="${d}" fill-rule="evenodd" fill="none" stroke="#bfe4ff" stroke-width="2.5" stroke-opacity=".9"/>`;
+  const glowEl=d=>`<path d="${d}" fill-rule="evenodd" style="fill:var(--c);stroke:var(--c)" fill-opacity=".18" stroke-width="7" filter="url(#${id}g)"><animate attributeName="opacity" values=".35;1;.35" dur="1.8s" repeatCount="indefinite"/></path><path d="${d}" fill-rule="evenodd" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".9"/>`;
   const region=(fig,prefix)=>{
     const sel={};for(const [g,list] of Object.entries(GROUP))for(const r of list)if(r.startsWith(prefix))(sel[r.slice(2)]||=[]).push(g);
     const SH=window.MUSCLE_SHAPES||{},done=new Set();
