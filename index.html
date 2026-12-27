@@ -187,11 +187,11 @@ b{font-weight:600}
 /* rank page: the seal on black, no box */
 .seal{text-align:center;padding:4px 0 24px}
 .seal .bar{margin:16px 56px 0}
-/* glossy tier card with a diagonal sheen */
-.tier{position:relative;overflow:hidden;border-radius:14px;padding:12px;height:112px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#08080a;
-  background:linear-gradient(118deg,rgba(255,255,255,0) 46%,rgba(255,255,255,.34) 46.4%,rgba(255,255,255,.06) 74%),linear-gradient(200deg,color-mix(in srgb,var(--k) 52%,#fff),var(--k) 62%,color-mix(in srgb,var(--k) 78%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.tier .cr{position:absolute;right:-16px;bottom:-20px;opacity:.2}
-.tier .big{font-size:27px;font-weight:600;letter-spacing:-.045em;line-height:1}
+/* god cards (cards.js) */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:2px 0;margin:0 -9px}
+.gcard{position:relative;padding:0;aspect-ratio:332/462}
+.gcard canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .3s}.gcard.in canvas{opacity:1}.gcard .art{left:11.145%;top:8.009%;width:77.711%;height:74.026%;border-radius:7px}.gcard:active{transform:scale(.97)}
+.gcard:not(.in)::before{content:"";position:absolute;inset:5%;border-radius:15px;background:#0e0e10;border:2px solid color-mix(in srgb,var(--k) 40%,transparent)}
 /* the monument page: carved black stone */
 .mon{position:relative;width:min(100%,330px);aspect-ratio:1;margin:0 auto 14px}
 .mon .st{position:absolute;inset:36%;display:grid;place-items:center;font-family:"Noto Serif JP",serif;font-size:62px;font-weight:600;color:#f4f4f5}
@@ -227,6 +227,7 @@ b{font-weight:600}
 <script src="vrtx.js"></script>
 <script src="exercises.js"></script>
 <script src="figures.js"></script>
+<script src="cards.js"></script>
 <script src="planner.js"></script>
 <script src="plates.js"></script>
 <script>
@@ -918,11 +919,7 @@ function ranksView(){
     else{const me=o,names=['Paul','Zenith','Eris','Ruijerd','Sylphie','Roxy','Ghislaine','Norn','Cliff','Zanoba'];const rows=names.map((n,i)=>({n,p:Math.max(0,Math.round(me+150-i*32+((n.length*37)%25)))}));rows.push({n:(S.name||'You')+' (you)',p:me,me:1});rows.sort((a,b)=>b.p-a.p);
       b=`<div class="card row">${fx(rf.rank,52,rf.div)}<div><b style="color:${rf.rank.hex}">${rf.rank.name} League</b><div class="muted" style="font-size:12px">Resets Sunday · top 3 promote · bottom 2 demote</div></div></div>
        ${rows.map((r,i)=>(i===3?'<div class="zone up">Promotion zone</div>':'')+(i===rows.length-2?'<div class="zone down">Demotion zone</div>':'')+`<div class="lb ${r.me?'me':''}"><span style="width:20px;text-align:center;font-weight:600;color:var(--dim)">${i+1}</span><span class="avatar" style="width:30px;height:30px;font-size:12px">${esc(r.n[0])}</span><span style="flex:1;font-weight:500">${esc(r.n)}</span><span class="num" style="font-weight:600;font-size:13px;color:${rankFor(Math.max(1,r.p)).rank.hex}">${r.p}</span></div>`).join('')}`}}
-  if(sub==='gallery'){const cards=Object.entries(S.lifts).filter(([id])=>EXI[id]).sort((a,b)=>b[1].rating-a[1].rating);
-    b=cards.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${cards.map(([id,l])=>{const e=EXI[id],k=rankFor(l.rating),rk=k.rank;
-      return `<button onclick="exSheet('${id}')" class="card" style="padding:8px;margin:0;text-align:left"><div class="tier" style="--k:${rk.hex}"><span class="cr">${emblem(rk.id,104)}</span><span style="font-size:13px;font-weight:600">${rk.name} ${k.div}</span><span class="big num">${l.w?l.w+'<small style="font-size:15px"> lb</small>':l.r+`<small style="font-size:15px"> ${e.type==='time'?'sec':'reps'}</small>`}</span></div>
-        <div style="padding:11px 6px 6px"><div style="font-weight:500;font-size:14px;line-height:1.3;min-height:36px">${e.n}</div><div class="between" style="margin-top:8px;font-size:12px"><span class="muted num">${l.w?l.r+' reps':'Bodyweight'}</span><span class="muted num">${k.lp} LP</span></div></div></button>`}).join('')}</div>`
-      :`<div class="card muted">Your rank cards appear here as you rank exercises.</div>`}
+  if(sub==='gallery')b=GodCards.html();
   if(sub==='calc')b=calcView();
   if(sub==='analysis'){
     const lifts=Object.entries(S.lifts).filter(([id])=>EXI[id]);const avg=f=>{const v=lifts.filter(([id])=>f(EXI[id])).map(([,l])=>l.rating);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
@@ -1120,7 +1117,7 @@ function render(){
   const tab=S.tab||'home',view=S._page==='picker'?pickerView():{home:homeView,plan:planView,ranks:ranksView,profile:profileView}[tab]();
   const key=tab+(S._page||''),anim=key!==render.last?'fade':'';render.last=key;
   root.innerHTML=`<div class="screen ${anim}">${view}<nav class="tabbar">${[['home','home','Home'],['plan','plan','Plan'],['ranks','trophy','Ranks'],['profile','user','Profile']].map(([k,ic,l])=>`<button class="${tab===k?'on':''}" onclick="S.tab='${k}';S._page=null;${k==='plan'?'S._sel=null;':''}save();render()">${I(ic,22)}${l}</button>`).join('')}</nav>${coachEl()}</div>`;
-  GodFX.scan(root);
+  GodFX.scan(root);GodCards.mount(root);
   // keep the selected Ranks tab in view
   {const bar=$('#rchips'),on=bar?.querySelector('.on');if(on)bar.scrollLeft=on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2}
 }
