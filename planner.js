@@ -6,7 +6,8 @@ const WB_STD={vpull:2.0,dip:2.3,pushup:1.9,crunch:1.6,ext:1.6};
 const LOWER=new Set(['legs']);
 function sexF(ex,u){return u.sex==='f'?(LOWER.has(ex.group)?.75:.62):1}
 // weighted standards scaled so God I ≈ elite (e.g. bench e1RM ≈ 2× bodyweight)
-function stdOf(ex,u){return (ex.type==='w'?(ex.eq==='wb'?(WB_STD[ex.pat]||1.8):ex.std)*1.33:ex.std)*sexF(ex,u)}
+// machines where you type the weight of ONE side: the standard is halved, so 155 a side counts as both sides loaded with 155
+function stdOf(ex,u){return (ex.type==='w'?(ex.eq==='wb'?(WB_STD[ex.pat]||1.8):ex.std)*1.33:ex.std)*sexF(ex,u)*(window.perSide&&perSide(ex)?.5:1)}
 window.rate=function(ex,w,r,u){
   if(!r)return 0;let x;
   if(ex.type==='w'){const load=ex.eq==='wb'?u.bw+(+w||0):(+w||0);if(!load)return 0;const e1=load*(1+r/30);x=860*Math.pow((e1/u.bw)/stdOf(ex,u),1.3)}

@@ -69,7 +69,19 @@ Weighted Chest Dip|wb|dip|chest,triceps
 Ring Dip|bw|dip|chest,triceps|x.6
 Assisted Dip Machine|mc|dip|chest,triceps|x2
 Smith Machine Incline Squeeze Press|sm|hpress|chest|x.7
-Kneeling Landmine Press|lm|hpress|chest,shoulders|x.9`,
+Kneeling Landmine Press|lm|hpress|chest,shoulders|x.9
+Plate-Loaded Chest Press|mc|hpress|chest,triceps,shoulders|x1.35
+Plate-Loaded Incline Press|mc|hpress|chest,shoulders,triceps|x1.15
+Plate-Loaded Decline Press|mc|hpress|chest,triceps,shoulders|x1.4
+Single-Arm Machine Chest Press|mc|hpress|chest,triceps,shoulders|x.55
+Incline Cable Press|cb|hpress|chest,shoulders,triceps|x.85
+Incline Hex Press|db|hpress|chest,triceps,shoulders|x.7
+Feet-Up Bench Press|bb|hpress|chest,triceps,shoulders|x.93
+Paused Incline Bench Press|bb|hpress|chest,shoulders,triceps|x.8
+Board Press|bb|hpress|chest,triceps,shoulders|x1.1
+Incline Cable Fly|cb|fly|chest,shoulders|x.9
+Seated Cable Fly|cb|fly|chest|
+Weighted Ring Dip|wb|dip|chest,triceps,shoulders|x.9`,
 back:`Barbell Row|bb|row|back,biceps|*
 Pendlay Row|bb|row|back,biceps|*
 Underhand Barbell Row|bb|row|back,biceps
@@ -117,7 +129,7 @@ Reverse-Grip Lat Pulldown|cb|vpull|back,biceps
 Neutral-Grip Lat Pulldown|cb|vpull|back,biceps|*
 Single-Arm Lat Pulldown|cb|vpull|back|x.5
 Machine Pulldown|mc|vpull|back,biceps
-Plate-Loaded Lat Pulldown|mc|vpull|back,biceps|*
+Plate-Loaded Lat Pulldown|mc|vpull|back,biceps|x1.35*
 Band Lat Pulldown|bd|vpull|back,biceps
 Kneeling Single-Arm Pulldown|cb|vpull|back|x.5
 Towel Pull-Up|bw|vpull|back,forearms|x.6
@@ -155,7 +167,22 @@ Scapular Pull-Up|bw|vpull|back,traps|x2
 Dead Hang|tm|hang|forearms,back
 Rope Climb|bw|vpull|back,biceps,forearms|x.25
 Kettlebell Swing|kb|swing|glutes,hams,back
-Band Pull-Apart|bd|rear|shoulders,back,traps`,
+Band Pull-Apart|bd|rear|shoulders,back,traps
+Plate-Loaded Row|mc|row|back,biceps|x1.3
+Plate-Loaded High Row|mc|row|back,biceps|x1.3
+Plate-Loaded Low Row|mc|row|back,biceps|x1.3
+Single-Arm Machine Row|mc|row|back,biceps|x.55
+Yates Row|bb|row|back,biceps|x1.05
+Dumbbell Seal Row|db|row|back,biceps|x.85
+Incline Dumbbell Row|db|row|back,biceps|x.85
+Close-Grip Cable Row|cb|row|back,biceps|
+Weighted Inverted Row|wb|row|back,biceps|x.9
+Weighted Neutral-Grip Pull-Up|wb|vpull|back,biceps|x1.04
+Assisted Chin-Up Machine|mc|vpull|back,biceps|x2.1
+Rope Straight-Arm Pulldown|cb|pullover|back|
+Barbell Pullover|bb|pullover|back,chest|
+Smith Machine Deadlift|sm|hinge|back,hams,glutes|
+Machine Shrug|mc|shrug|traps|`,
 shoulders:`Overhead Press|bb|vpress|shoulders,triceps|*
 Seated Barbell Press|bb|vpress|shoulders,triceps|x.95
 Push Press|bb|vpress|shoulders,triceps,quads|x1.2
@@ -216,7 +243,16 @@ Kettlebell Halo|kb|lateral|shoulders,core|x.8
 Landmine Lateral Raise|lm|lateral|shoulders
 Hindu Push-Up|bw|pushup|shoulders,chest,triceps|x.8
 Plate Overhead Press|pl|vpress|shoulders,triceps|x.6
-Seated Machine Rear Delt Row|mc|rear|shoulders,back|x1.3`,
+Seated Machine Rear Delt Row|mc|rear|shoulders,back|x1.3
+Plate-Loaded Shoulder Press|mc|vpress|shoulders,triceps|x1.3
+Cable Shoulder Press|cb|vpress|shoulders,triceps|
+Dumbbell Push Press|db|vpress|shoulders,triceps,quads|x1.15
+Single-Arm Landmine Press|lm|vpress|shoulders,chest,triceps|x.6
+Behind-the-Back Cable Lateral Raise|cb|lateral|shoulders|x.55
+Dumbbell Y-Raise|db|lateral|shoulders,traps|x.7
+Lying Lateral Raise|db|lateral|shoulders|x.7
+Cable Rear Delt Row|cb|rear|shoulders,back|x1.3
+Cable External Rotation|cb|rear|shoulders|x.5`,
 arms:`Barbell Curl|bb|curl|biceps,forearms|*
 EZ-Bar Curl|ez|curl|biceps,forearms|*
 Dumbbell Curl|db|curl|biceps|*
@@ -277,7 +313,29 @@ Dumbbell Wrist Curl|db|wrist|forearms
 Plate Pinch|tm|hang|forearms
 Wrist Roller|pl|wrist|forearms|x.4
 Farmer's Walk|db|carry|forearms,traps,core
-Gripper Squeeze|bw|grip|forearms`,
+Gripper Squeeze|bw|grip|forearms
+Seated Dumbbell Curl|db|curl|biceps|x.95
+Barbell Preacher Curl|bb|curl|biceps|x.85
+Cable Preacher Curl|cb|curl|biceps|x.85
+Preacher Hammer Curl|db|curl|biceps,forearms|x.9
+Incline Hammer Curl|db|curl|biceps,forearms|x.95
+Single-Arm Cable Curl|cb|curl|biceps|x.55
+Wide-Grip Barbell Curl|bb|curl|biceps|
+Close-Grip Barbell Curl|bb|curl|biceps|
+Cheat Curl|bb|curl|biceps,forearms|x1.25
+Reverse Dumbbell Curl|db|curl|forearms,biceps|x.65
+Reverse Cable Curl|cb|curl|forearms,biceps|x.65
+Close-Grip Dumbbell Press|db|hpress|triceps,chest,shoulders|x.85
+Barbell Skull Crusher|bb|triext|triceps|
+Incline Skull Crusher|ez|triext|triceps|x.95
+Cable Skull Crusher|cb|triext|triceps|
+EZ-Bar Overhead Extension|ez|triext|triceps|x.95
+Rope Overhead Extension|cb|triext|triceps|
+Cross-Body Cable Extension|cb|triext|triceps|x.5
+Seated Dip Machine|mc|dip|triceps,chest,shoulders|x1.1
+Weighted Bench Dip|wb|dip|triceps,chest,shoulders|x1.1
+Cable Wrist Curl|cb|wrist|forearms|
+Dumbbell Reverse Wrist Curl|db|wrist|forearms|x.6`,
 legs:`Back Squat|bb|squat|quads,glutes,core|*
 High-Bar Squat|bb|squat|quads,glutes|x.98
 Low-Bar Squat|bb|squat|glutes,quads,back|x1.05
@@ -346,7 +404,35 @@ Single-Leg Calf Raise|db|calf|calves|x.4
 Donkey Calf Raise|mc|calf|calves
 Bodyweight Calf Raise|bw|calf|calves|*
 Tibialis Raise|bw|calf|calves|x1.2
-Jump Rope|bw|cardio|calves|x6`,
+Jump Rope|bw|cardio|calves|x6
+Reverse Hack Squat|mc|squat|quads,glutes|
+V-Squat Machine|mc|squat|quads,glutes|
+Smith Machine Front Squat|sm|squat|quads,core|x.82
+Dumbbell Squat|db|squat|quads,glutes|
+Dumbbell Front Squat|db|squat|quads,core|x.85
+Barbell Lunge|bb|lunge|quads,glutes|
+Barbell Walking Lunge|bb|lunge|quads,glutes|
+Barbell Reverse Lunge|bb|lunge|glutes,quads|
+Barbell Step-Up|bb|lunge|quads,glutes|x.9
+Smith Machine Split Squat|sm|lunge|quads,glutes|
+Smith Machine Bulgarian Split Squat|sm|lunge|quads,glutes|
+Smith Machine Reverse Lunge|sm|lunge|glutes,quads|
+Curtsy Lunge|db|lunge|glutes,quads|x.85
+Bodyweight Lunge|bw|lunge|quads,glutes|
+Bodyweight Bulgarian Split Squat|bw|lunge|quads,glutes|x.8
+Horizontal Leg Press|mc|legpress|quads,glutes|x.75
+Vertical Leg Press|mc|legpress|quads,glutes|x.85
+Smith Machine Romanian Deadlift|sm|hinge|hams,glutes,back|x.8
+Kettlebell Romanian Deadlift|kb|hinge|hams,glutes,back|x.8
+Single-Leg Lying Leg Curl|mc|legcurl|hams|x.55
+Single-Leg Seated Leg Curl|mc|legcurl|hams|x.55
+Barbell Glute Bridge|bb|hipthrust|glutes,hams|x1.05
+Single-Leg Glute Bridge|bw|hipthrust|glutes,hams|x.6
+Machine Glute Kickback|mc|abduct|glutes|x.8
+Cable Hip Abduction|cb|abduct|glutes|x.4
+Cable Hip Adduction|cb|abduct|quads|x.4
+Barbell Calf Raise|bb|calf|calves|x.8
+Dumbbell Calf Raise|db|calf|calves|`,
 core:`Plank|tm|hold|core|*
 Side Plank|tm|hold|core|x.7
 Hanging Leg Raise|bw|abs|core|*
@@ -381,7 +467,17 @@ Lying Leg Raise|bw|abs|core|x2
 Suitcase Carry|db|carry|core,forearms|x.6
 Stir the Pot|bw|abs|core|x1.2
 Hanging Windshield Wiper|bw|abs|core|x.5
-Plank Shoulder Tap|bw|abs|core,shoulders|x3`,
+Plank Shoulder Tap|bw|abs|core,shoulders|x3
+Dumbbell Side Bend|db|latflex|core|
+Cable Side Bend|cb|latflex|core|
+Weighted Crunch|wb|crunch|core|
+Weighted Russian Twist|wb|crunch|core|
+Weighted Decline Sit-Up|wb|crunch|core|
+Weighted Hanging Leg Raise|wb|abs|core|
+Standing Cable Crunch|cb|crunch|core|x.85
+Torso Rotation Machine|mc|rotation|core|
+Oblique Crunch|bw|crunch|core|
+Heel Touch|bw|crunch|core|x1.2`,
 };
 const EQ={bb:'Barbell',db:'Dumbbell',cb:'Cable',mc:'Machine',sm:'Smith',ez:'EZ-bar',tb:'Trap bar',kb:'Kettlebell',lm:'Landmine',pl:'Plate',bd:'Band',bw:'Bodyweight',wb:'Weighted',tm:'Hold'};
 const HOME=new Set(['db','kb','pl','bd','bw','wb','tm']);
@@ -413,6 +509,38 @@ for(const e of lines){if(!e.m.includes('back'))continue;
   else if(e.pat==='row')e.sub=/kroc|single|one-arm|meadows|pendlay|t-bar|seal/i.test(e.n)?['lats','upperback']:['upperback','lats'];
   else if(['abs','crunch','hold'].includes(e.pat))e.sub=[];
   else e.sub=['upperback']}
+
+/* What every exercise really works, for the muscle rankings. e.hit = {muscle: how much}: 1 main mover, .85 helps, .6 helps a little.
+   The library line gives the main ones; the movement itself fills in the rest, so nothing you log is left out. */
+const A=.85,L=.6;
+const WORKS={hpress:{chest:A,triceps:A,shoulders:A},pushup:{chest:A,triceps:A,shoulders:A,core:L},dip:{chest:A,triceps:A,shoulders:A},fly:{shoulders:L},
+  pullover:{triceps:L,core:L},row:{biceps:A,upperback:A,lats:A,shoulders:L,traps:L,forearms:L},vpull:{biceps:A,lats:A,upperback:A,forearms:L,shoulders:L},
+  hinge:{glutes:A,hams:A,lowerback:A},ext:{lowerback:A,glutes:L,hams:L},shrug:{forearms:L,upperback:L},carry:{forearms:A,traps:A,core:A},swing:{glutes:A,hams:A,lowerback:L,core:L},
+  rear:{upperback:A,traps:L},vpress:{triceps:A,traps:L,core:L},lateral:{traps:L},front:{chest:L},upright:{traps:A,biceps:L},curl:{forearms:L,biceps:A},
+  squat:{quads:A,glutes:A,hams:L,core:L},legpress:{quads:A,glutes:A,hams:L},lunge:{quads:A,glutes:A,hams:L},legcurl:{calves:L},hipthrust:{glutes:A,hams:L},hang:{forearms:A},cardio:{quads:L}};
+const EXTRA=[[/^(deadlift|sumo|trap bar deadlift|deficit|paused deadlift|block|rack pull|snatch-grip deadlift|dumbbell deadlift|kettlebell deadlift|smith machine deadlift)/i,'hinge',{traps:A,forearms:L,quads:L,upperback:L}],
+  [/romanian|stiff/i,'hinge',{forearms:L}],[/^(barbell row|pendlay|underhand|yates|t-bar|bent-over|meadows)/i,'row',{lowerback:L}],[/bench press|floor press/i,'hpress',{}],
+  [/^(back|low-bar|high-bar|pause|box|safety|zercher|front) ?squat|squat$/i,'squat',{}],[/^(back squat|low-bar|high-bar|pause squat|box squat|safety|zercher|front squat)/i,'squat',{lowerback:L}]];
+const NOT={'cuban-press':['triceps'],'scapular-pull-up':['biceps'],'cable-external-rotation':['upperback'],'bird-dog':['hams'],'wall-walk':['triceps']};
+const PARTS=['lats','upperback','lowerback'];
+for(const e of lines){const h={};e.m.forEach((m,i)=>h[m]=i?A:1);(e.sub||[]).forEach((m,i)=>h[m]=i?A:1);
+  const add=o=>{for(const m in o)if(!h[m]&&!(NOT[e.id]||[]).includes(m))h[m]=o[m]};
+  for(const [re,p,o] of EXTRA)if(e.pat===p&&re.test(e.n))add(o);add(WORKS[e.pat]||{});
+  if(!h.back)for(const p of PARTS)if(h[p])h.back=Math.max(h.back||0,h[p]);
+  e.hit=h}
+
+// search that forgives: every word has to match something, in any order ("incline bench", "db curl", "pullup", "hammer strength row")
+const WORDS={hpress:'bench chest press',fly:'flye flys chest',vpull:'lat back pull',row:'back rowing',vpress:'shoulder press military ohp',lateral:'side delt raise laterals',rear:'rear delt',front:'front delt',curl:'bicep curls',triext:'tricep extension pushdown pressdown',
+  legext:'quad',legcurl:'hamstring curl',hinge:'deadlift',hipthrust:'glute hip thrust',calf:'calves',abs:'ab abs',crunch:'ab abs',dip:'dips',pushup:'pushups press up'};
+const EQW={bb:'barbell bb',db:'dumbbell dumbell db',cb:'cable',mc:'machine hammer strength',sm:'smith machine',ez:'ez bar barbell',tb:'trap hex bar',kb:'kettlebell kb',lm:'landmine',pl:'plate',bd:'band',bw:'bodyweight',wb:'weighted',tm:'hold'};
+const flat=t=>t.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+window.exMatch=(e,q)=>{const ws=flat(q||'').split(' ').filter(Boolean);if(!ws.length)return true;
+  const name=e._s||(e._s=(()=>{const n=flat(e.n);return ' '+n+' '+n.replace(/ /g,'')+' '+flat(EQW[e.eq]+' '+(WORDS[e.pat]||''))+(/plate-loaded/i.test(e.n)?' plate loaded':'')+' '})());
+  return ws.every(w=>name.includes(w)||(w.length>3&&/s$/.test(w)&&name.includes(w.slice(0,-1))))};
+// best matches first: the words in the name itself, then everything else
+window.exScore=(e,q)=>{const n=flat(e.n),f=flat(q||'');return (n.startsWith(f)?4:n.includes(f)?3:0)+f.split(' ').filter(w=>n.includes(w)).length*2+(e.staple?4:0)};
+// exercises that were renamed: sets logged under the old name move to the new one
+window.EX_RENAMED={'technogym-chest-press':'machine-standing-chest-fly','technogym-pectoral-machine-pec-deck':'machine-standing-chest-fly','technogym-standing-chest-fly':'machine-standing-chest-fly'};
 window.EXL=lines;
 window.EXI=Object.fromEntries(lines.map(e=>[e.id,e]));
 window.EQNAME=EQ;

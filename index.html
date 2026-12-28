@@ -281,7 +281,8 @@ const bestRating=()=>Math.max(0,...Object.values(S.lifts).map(l=>l.rating));
 const appCol=(k=1)=>{const h=overall()?rankFor(overall()).rank.hex:'#5cc8ff';return k===1?h:'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k+34*(1-k)).toString(16).padStart(2,'0')).join('')};
 const topPct=r=>Math.max(.01,100*Math.pow(1-r/1000,1.6)).toFixed(1);
 const BACKSUB=new Set(['lats','upperback','lowerback']);
-const musList=(e,m)=>BACKSUB.has(m)?(e.sub||[]):e.m;
+// how much an exercise works a muscle: 1 main mover, .85 helps, .6 helps a little, 0 not at all
+const musHit=(e,m)=>e.hit[m]||0;
 function muscleRating(m){return muscleBest(m)[1]}
 /* ================= rank guide: what each god rank takes, at your bodyweight ================= */
 const GUIDE_EX=['barbell-bench-press','back-squat','deadlift','overhead-press','barbell-row','pull-up','barbell-curl','chest-dip','push-up'];
@@ -302,10 +303,10 @@ function rankGuide(){const ids=GUIDE_EX.filter(id=>EXI[id]),id=ids.includes(S._g
         <div class="dim" style="font-size:11px;margin-top:4px">Rating ${r.lo}–${r.hi} · seat ${r.seat} of 7${here?` · <b style="color:${r.hex}">You're here (${myR.div})</b>`:''}</div></div></div>
       <div style="margin-top:10px;display:grid;gap:6px">${['I','II','III'].map((d,i)=>`<div class="between" style="font-size:13px;background:var(--card2);border-radius:10px;padding:8px 12px"><span class="muted">${r.name.replace(' God','')} ${d}</span><span>${fmt(start(r,i))}</span></div>`).join('')}</div></div>`}).join('')}`}
 // every exercise that works any of these muscles
-const musExercises=ms=>EXL.filter(e=>ms.some(m=>musList(e,m).includes(m)));
+const musExercises=ms=>EXL.filter(e=>ms.some(m=>musHit(e,m)));
 // sheet: all exercises for one muscle, ranked ones first (best rank on top), then main movers, then helpers
 function musRank(m,f){S._mf=f||S._mf||'all';const flt=S._mf;
-  const all=EXL.filter(e=>musList(e,m).includes(m)).map(e=>{const l=S.lifts[e.id],role=musList(e,m).indexOf(m)===0?0:1;return {e,l,role}});
+  const all=EXL.filter(e=>musHit(e,m)).map(e=>{const l=S.lifts[e.id],k=musHit(e,m);return {e,l,role:k===1?0:k>.7?1:2}});
   all.sort((a,b)=>(b.l?b.l.rating:-1)-(a.l?a.l.rating:-1)||a.role-b.role||(b.e.staple-a.e.staple)||a.e.n.localeCompare(b.e.n));
   const nr=all.filter(x=>x.l).length,list=flt==='ranked'?all.filter(x=>x.l):flt==='main'?all.filter(x=>x.role===0):all;
   const [,r]=muscleBest(m),k=r?rankFor(r):null;
@@ -313,14 +314,15 @@ function musRank(m,f){S._mf=f||S._mf||'all';const flt=S._mf;
   sheet(`<div class="between"><div><div class="eyebrow">Muscle ranking</div><div class="h2" style="margin-top:2px">${MUSCLE_NAMES[m]}</div>
       <div class="muted" style="font-size:13px;margin-top:2px">${nr} of ${all.length} exercises ranked</div></div>${k?`<div style="text-align:center">${fx(k.rank,52,k.div)}<div style="font-weight:600;font-size:11px;color:${k.rank.hex}">${k.rank.name} ${k.div}</div></div>`:''}</div>
     <div class="row" style="gap:6px;margin:12px 0 6px">${chip('all','All '+all.length)}${chip('main','Main movers '+all.filter(x=>!x.role).length)}${chip('ranked','Ranked '+nr)}</div>
-    ${list.length?list.map(({e,l,role})=>{const q=l&&rankFor(l.rating);return `<button class="ex" style="width:100%" onclick="exSheet('${e.id}')">${thumb(e,44)}<span class="t" style="flex:1;min-width:0;text-align:left"><b>${e.n}</b><small>${role?'Helps':'Main mover'} · ${e.eqName}${l?` · ${l.w?l.w+' lb × '+l.r:l.r+(e.type==='time'?'s':' reps')}`:''}</small></span>
+    ${list.length?list.map(({e,l,role})=>{const q=l&&rankFor(l.rating);return `<button class="ex" style="width:100%" onclick="exSheet('${e.id}')">${thumb(e,44)}<span class="t" style="flex:1;min-width:0;text-align:left"><b>${e.n}</b><small>${['Main mover','Helps','Helps a little'][role]} · ${e.eqName}${l?` · ${l.w?l.w+' lb × '+l.r:l.r+(e.type==='time'?'s':' reps')}`:''}</small></span>
       ${q?`<span class="row" style="gap:6px">${fx(q.rank,30,q.div)}<span style="font-weight:600;font-size:11px;color:${q.rank.hex};text-align:right">${q.rank.name.replace(' God','')} ${q.div}</span></span>`:`<span class="muted" style="font-size:11px;font-weight:500">Unranked</span>`}</button>`}).join('')
       :`<p class="muted" style="margin:16px 0">No ranked exercises yet. Log one in the Calculator.</p>`}`)}
-// best lift for a muscle: [exercise id, rating] (secondary muscles count at 85%)
-function muscleBest(m){let b=0,best=null;for(const [id,l] of Object.entries(S.lifts)){const e=EXI[id];if(!e)continue;const i=musList(e,m).indexOf(m);
-  const r=i===0?l.rating:i>0?Math.round(l.rating*.85):0;if(r>b){b=r;best=id}}return [best,b]}
+// everything you logged that works a muscle, strongest for it first: [exercise id, rating for this muscle]
+function muscleLifts(m){return Object.entries(S.lifts).map(([id,l])=>EXI[id]?[id,Math.round(l.rating*musHit(EXI[id],m))]:[id,0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])}
+// a muscle's rank is the strongest of them
+function muscleBest(m){return muscleLifts(m)[0]||[null,0]}
 // a staple exercise to rank an unranked muscle
-const musSuggest=m=>(EXL.find(e=>e.staple&&musList(e,m)[0]===m)||EXL.find(e=>musList(e,m)[0]===m)||{}).n;
+const musSuggest=m=>(EXL.find(e=>e.staple&&musHit(e,m)===1)||EXL.find(e=>musHit(e,m)===1)||{}).n;
 function bodyStrength(){return MUSCLES.reduce((a,m)=>a+muscleRating(m)/1000,0)/MUSCLES.length}
 const muscleColor=m=>{const r=muscleRating(m);return r?rankFor(r).rank.hex:null};
 // tap a muscle on the Bodygraph -> open its group in Ranks > Bodygraph
@@ -609,7 +611,7 @@ function exCard(it,i){
      <button class="ibtn" onclick="exSheet('${e.id}')" aria-label="Exercise details">${I('info',18)}</button></div>${it.focus?`<div class="eyebrow" style="margin-top:8px">Target: ${it.focus}</div>`:''}
    <div class="coach sm" style="margin-top:12px"><img src="${COACH_IMG}" alt=""><div class="bubble">${msg}</div></div>
    <div class="hint">${I('crown',15)}<span>${rating?`Next rank: <span style="color:${h.nr.rank.hex}">${h.nr.rank.name} ${h.nr.div}</span> at <b>${h.txt}</b>`:'Finish a set to get your first rank on this lift'}</span></div>
-   <div class="sethead"><span>Set</span><span>${e.type==='w'?(e.eq==='wb'?'+lb':'lb'):''}</span><span>${rl[0].toUpperCase()+rl.slice(1)}</span><span></span></div>
+   <div class="sethead"><span>Set</span><span>${e.type==='w'?(e.eq==='wb'?'+lb':perSide(e)?'lb a side':'lb'):''}</span><span>${rl[0].toUpperCase()+rl.slice(1)}</span><span></span></div>
    ${it.sets.map((s,j)=>`<div class="set ${s.done?'done':''}"><span class="n">${s.role==='top'?'Top':s.role==='backoff'?'Back':s.role==='extra'?'Extra':j+1}</span>
      <input type="number" inputmode="decimal" value="${e.type==='w'?s.w:''}" ${e.type==='w'?'':'disabled placeholder="BW"'} onchange="S.active.items[${i}].sets[${j}].w=this.value;save()" oninput="platesLive(${i},${j},this.value)">
      <input type="number" inputmode="numeric" value="${s.r}" placeholder="${s.target||it.coach.r||it.lo}" onchange="S.active.items[${i}].sets[${j}].r=this.value;save()">
@@ -656,7 +658,7 @@ function finishWorkout(){
   for(const it of items){const src=a.items.find(x=>x.id===it.id),prev=S.last[it.id],miss=it.sets.some(s=>s.r<src.lo);S.last[it.id]={sets:it.sets,t:Date.now(),missed:miss&&!!prev?.missedOnce,missedOnce:miss}}
   const was=League.place(),planned=planFor(Date.now());if(planned&&planned.type===a.type)S.splitIdx++;
   S.sessions.push({t:Date.now(),type:a.type,items,xp,ups:a.ups,prs:a.prs});addXP(xp);S.gems+=5;S.active=null;S.bestStreak=Math.max(S.bestStreak||0,curStreak());save();
-  const vol=items.reduce((n,i)=>n+i.sets.reduce((m,s)=>m+s.w*s.r,0),0);
+  const vol=items.reduce((n,i)=>n+i.sets.reduce((m,s)=>m+s.w*s.r,0)*(perSide(EXI[i.id])?2:1),0);
   const pass=League.passed(was);S.tab='home';render();
   sheet(`<div style="text-align:center"><div class="coach" style="justify-content:center;text-align:left"><img src="${COACH_IMG}" alt=""><div class="bubble">Well done, ${esc(S.name||'disciple')}. That's how gods are made.</div></div>
    <div class="h1" style="margin-top:16px">Workout complete</div>
@@ -668,17 +670,17 @@ function finishWorkout(){
 /* ================= exercise sheet: how-to, rank, calculator ================= */
 function exSheet(id){
   const e=EXI[id],l=S.lifts[id],rf=l?rankFor(l.rating):null,hist=S.history.map((h,i)=>({...h,i})).filter(h=>h.ex===id).slice(-6).reverse();
-  const pri=e.m[0],sec=new Set(e.m.slice(1));
+  const pri=e.m[0],helps=Object.keys(e.hit).filter(m=>m!==pri&&MUSCLES.includes(m)&&e.hit[m]>.7),sec=new Set(helps);
     sheet(`<div class="between"><div><div class="eyebrow">${e.eqName} · ${e.kind}</div><div class="h2" style="margin-top:2px">${e.n}</div></div>${rf?fx(rf.rank,52,rf.div):''}</div>
    ${figBig(e)}
    <div style="margin:18px 0">${anatomy({colorOf:m=>m===pri?appCol():sec.has(m)?appCol(.5):null,height:230})}
-    <div class="legend" style="margin-top:10px"><span><i style="background:var(--c)"></i>${MUSCLE_NAMES[pri]}</span>${e.m.length>1?`<span><i style="background:${appCol(.5)}"></i>${e.m.slice(1).map(m=>MUSCLE_NAMES[m]).join(', ')}</span>`:''}</div></div>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--c)"></i>${MUSCLE_NAMES[pri]}</span>${helps.length?`<span><i style="background:${appCol(.5)}"></i>${helps.map(m=>MUSCLE_NAMES[m]).join(', ')}</span>`:''}</div></div>
    <div class="h3" style="margin:4px 0 8px">How to do it</div>
    ${howTo(e).map((s,i)=>`<div class="row" style="align-items:flex-start;margin-bottom:8px"><span class="pill" style="padding:2px 8px">${i+1}</span><span style="font-size:14px;line-height:1.4">${s}</span></div>`).join('')}
    ${rf?`<div class="hint" style="margin-top:12px">${I('crown',15)}<span><span style="color:${rf.rank.hex}">${rf.rank.name} ${rf.div}</span> · best ${l.w?l.w+' lb × ':''}${l.r} · rating ${l.rating}</span></div>`:''}
-   ${e.eq==='mc'?`<div class="field" style="margin-top:8px"><label>Loaded with plates</label><button role="switch" aria-checked="${isPlateMachine(e)}" aria-label="Loaded with plates" onclick="setPlateMachine('${id}',${!isPlateMachine(e)});if(S.active)render();exSheet('${id}')" style="width:52px;height:30px;border-radius:999px;position:relative;flex:none;background:${isPlateMachine(e)?'var(--c)':'#2c2c31'}"><span style="position:absolute;top:3px;${isPlateMachine(e)?'right:3px':'left:3px'};width:24px;height:24px;border-radius:50%;background:#fff"></span></button></div>`:''}
+   ${e.eq==='mc'?`<div class="field" style="margin-top:8px"><label>Loaded with plates</label><button role="switch" aria-checked="${isPlateMachine(e)}" aria-label="Loaded with plates" onclick="setPlateMachine('${id}',${!isPlateMachine(e)});if(S.active)render();exSheet('${id}')" style="width:52px;height:30px;border-radius:999px;position:relative;flex:none;background:${isPlateMachine(e)?'var(--c)':'#2c2c31'}"><span style="position:absolute;top:3px;${isPlateMachine(e)?'right:3px':'left:3px'};width:24px;height:24px;border-radius:50%;background:#fff"></span></button></div>${isPlateMachine(e)&&!/t-bar/i.test(e.n)?`<div class="field"><label>Weight is for each side</label><button id="perSide" role="switch" aria-checked="${perSide(e)}" aria-label="Weight is for each side" onclick="setPerSide('${id}',${!perSide(e)});if(S.active)render();exSheet('${id}')" style="width:52px;height:30px;border-radius:999px;position:relative;flex:none;background:${perSide(e)?'var(--c)':'#2c2c31'}"><span style="position:absolute;top:3px;${perSide(e)?'right:3px':'left:3px'};width:24px;height:24px;border-radius:50%;background:#fff"></span></button></div>`:''}`:''}
    <div class="h3" style="margin:16px 0 8px">Rank calculator</div>
-   ${e.type==='w'?`<div class="field"><label>Weight</label><input id="rcw" type="number" inputmode="decimal" oninput="rcalc('${id}')"><span class="muted">lb</span></div>`:''}
+   ${e.type==='w'?`<div class="field"><label>Weight</label><input id="rcw" type="number" inputmode="decimal" oninput="rcalc('${id}')"><span class="muted">${perSide(e)?'lb a side':'lb'}</span></div>`:''}
    <div class="field"><label>${e.type==='time'?'Seconds':'Reps'}</label><input id="rcr" type="number" inputmode="numeric" oninput="rcalc('${id}')"></div><div id="rco" style="text-align:center;font-weight:600;min-height:22px"></div>
    ${hist.length?`<div class="between" style="margin:12px 0 6px"><div class="h3">Recent sets</div><span class="muted" style="font-size:11px">Tap one to correct it</span></div>${hist.map(h=>`<button class="between" style="width:100%;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;text-align:left" onclick="editRankedSet(${h.i})"><span class="muted">${new Date(h.t).toLocaleDateString()}</span><span class="num">${h.w?h.w+' lb × ':''}${h.r}</span><span style="color:${rankFor(h.rating).rank.hex};font-weight:600">${h.rating}</span>${I('gear',15)}</button>`).join('')}`:''}`);
 }
@@ -729,6 +731,15 @@ function rebuildRanks(){
     if(!old||(isPR&&(nr.rank.tier>prevRf.rank.tier||nr.div!==prevRf.div)))S.rankups.push({t:h.t,ex:e.id,tier:nr.rank.tier,div:nr.div});
   }
 }
+// work out the rating of these exercises again from the sets you logged (after a change in how their weight is read)
+function reRate(ids){for(const id of ids){const e=EXI[id];if(!e)continue;let b=null;for(const x of S.history)if(x.ex===id){x.rating=rateX(e,+x.w||0,+x.r||0);if(!b||x.rating>b.rating)b={rating:x.rating,w:x.w,r:x.r,t:x.t}}
+  if(!b&&S.lifts[id])b={...S.lifts[id],rating:rateX(e,+S.lifts[id].w||0,+S.lifts[id].r||0)};if(b)S.lifts[id]=b}}
+// once per phone: move sets logged under old exercise names, and read two-arm plate machines as weight per side
+function upgradeLifts(){if(S.liftsV>=2)return;const R=EX_RENAMED,to=new Set();
+  for(const x of S.history)if(R[x.ex]){x.ex=R[x.ex];to.add(x.ex)}
+  for(const [a,b] of Object.entries(R)){if(S.lifts[a]){S.lifts[b]||=S.lifts[a];delete S.lifts[a];to.add(b)}if(S.last?.[a]){S.last[b]||=S.last[a];delete S.last[a]}
+    for(const s of S.sessions)for(const it of s.items||[])if(it.id===a)it.id=b;for(const g of S.goals||[])if(g.ex===a)g.ex=b;for(const c of S.calcHist||[])if(c.ex===a)c.ex=b}
+  EXL.filter(perSide).forEach(e=>to.add(e.id));reRate(to);S.liftsV=2;save()}
 const fx=(rank,size,div)=>GodFX.html(rank,size,div);
 const seatName=r=>`${['1st','2nd','3rd','4th','5th','6th','7th'][r.seat-1]} of the Seven Great Powers`;
 const PLACE=10;
@@ -802,7 +813,7 @@ function calcView(){
       <button style="width:70px;text-align:center;opacity:.6" onclick="stepCarousel(1)"><div style="font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${next.n}</div><div style="display:grid;place-items:center;margin-top:4px">${thumb(next,40)}</div></button>
       <button class="ibtn" style="background:none;border:0;color:var(--accent)" onclick="stepCarousel(1)">${I('right',24)}</button></div>
     <button class="row" style="justify-content:center;width:100%;gap:6px;color:var(--accent);font-weight:500;font-size:14px;margin:12px 0 4px" onclick="openPicker('calc')">${I('search',16)} Search for another exercise…</button>
-    ${e.type==='w'?wheel('cw',0,800,2.5,w,e.eq==='wb'?'+lb':'lb')
+    ${e.type==='w'?wheel('cw',0,800,2.5,w,e.eq==='wb'?'+lb':perSide(e)?'lb a side':'lb')
       :extra?`<div style="position:relative">${wheel('cw',0,300,2.5,w||0,'+lb')}<button class="ibtn" style="position:absolute;right:6px;top:6px;width:30px;height:30px" onclick="S._cxw=false;S._cw=0;render()">${I('x',14)}</button></div>`
       :`<button class="btn ghost sm" style="margin:6px auto 4px;display:flex" onclick="S._cxw=true;render()">${I('plus',16)} Add extra weight</button>`}
     ${usesPlates(e)||extra?`<div id="cplates" class="plt-row" style="margin:8px 0 0;justify-content:center;min-height:56px">${platesHtml(e,w,{draw:true})}</div>`:''}
@@ -858,19 +869,19 @@ const MUSUP=['chest','shoulders','traps','biceps','triceps','forearms','back','c
 const BACKVIEW=new Set(['traps','triceps','back','glutes','hams']);
 function openPicker(ctx,swapIndex=null){closeSheet();S._pick={ctx,swapIndex,q:'',eq:[],mus:[],sort:'az'};S._page='picker';if(S.tab!=='ranks'&&ctx==='calc')S.tab='ranks';render();setTimeout(()=>$('#pq')?.focus(),60)}
 function pickFiltered(){const p=S._pick,q=p.q.toLowerCase(),eqs=new Set(p.eq.flatMap(k=>EQCAT.find(c=>c[0]===k)[2]));
-  let L=EXL.filter(e=>(!q||e.n.toLowerCase().includes(q))&&(!eqs.size||eqs.has(e.eq))&&(!p.mus.length||p.mus.includes(e.m[0])));
-  if(p.sort==='rank')L=L.sort((a,b)=>(S.lifts[b.id]?.rating||0)-(S.lifts[a.id]?.rating||0)||a.n.localeCompare(b.n));else L=L.sort((a,b)=>a.n.localeCompare(b.n));return L}
+  let L=EXL.filter(e=>exMatch(e,q)&&(!eqs.size||eqs.has(e.eq))&&(!p.mus.length||p.mus.includes(e.m[0])));
+  if(p.sort==='rank')L=L.sort((a,b)=>(S.lifts[b.id]?.rating||0)-(S.lifts[a.id]?.rating||0)||a.n.localeCompare(b.n));else L=L.sort((a,b)=>(q?exScore(b,q)-exScore(a,q):0)||a.n.localeCompare(b.n));return L}
 function pickRow(e){const l=S.lifts[e.id],k=l?rankFor(l.rating):null;return `<div class="ex"><button class="row" style="flex:1;min-width:0;text-align:left;gap:12px" onclick="pickChoose('${e.id}')">${thumb(e,46)}<span class="t"><b>${e.n}</b><small>${MUSCLE_NAMES[e.m[0]]} · ${e.eqName}${k?` · <span style="color:${k.rank.hex};font-weight:600">${k.rank.name} ${k.div}</span>`:''}</small></span></button>${k?fx(k.rank,38,k.div):''}<button class="ibtn" style="width:32px;height:32px;background:none;border:0;color:var(--muted)" onclick="exSheet('${e.id}')">${I('info',18)}</button></div>`}
 function pickerBody(){const p=S._pick,L=pickFiltered();let last='',list='';
-  if(p.sort==='az')for(const e of L){const c=e.n[0].toUpperCase();if(c!==last){last=c;list+=`<div class="eyebrow" style="margin:12px 4px 6px">${c}</div>`}list+=pickRow(e)}else list=L.map(pickRow).join('');
+  if(p.sort==='az'&&!p.q)for(const e of L){const c=e.n[0].toUpperCase();if(c!==last){last=c;list+=`<div class="eyebrow" style="margin:12px 4px 6px">${c}</div>`}list+=pickRow(e)}else list=L.map(pickRow).join('');
   const recent=!p.q&&!p.eq.length&&!p.mus.length?[...new Set([...S.history].reverse().map(h=>h.ex))].slice(0,4).map(id=>EXI[id]).filter(Boolean):[];
   return `${recent.length?`<div class="eyebrow" style="margin:4px 4px 6px">Recent exercises</div>${recent.map(pickRow).join('')}<div class="eyebrow" style="margin:16px 4px 0">All exercises · ${L.length}</div>`:`<div class="eyebrow" style="margin:4px 4px 0">${L.length} exercises</div>`}${list||'<p class="muted" style="padding:20px 4px">No exercises match.</p>'}`}
 function pickerView(){const p=S._pick,title=p.ctx==='swap'?'Choose exercise':p.ctx==='activeSwap'?'Replace exercise':'Add exercise';
   return `<div class="top"><button class="ibtn" onclick="S._page=null;render()">${I('left')}</button><div class="h2">${title}</div><span style="width:38px"></span></div>
-   <div style="padding:0 18px 10px"><div class="field" style="margin-bottom:10px">${I('search',18)}<input id="pq" style="width:100%;text-align:left" placeholder="Search exercise" value="${esc(p.q)}" oninput="S._pick.q=this.value;$('#plist').innerHTML=pickerBody();GodFX.scan($('#plist'))" autocomplete="off"></div>
+   <div style="padding:0 18px 10px"><div class="field" style="margin-bottom:10px">${I('search',18)}<input id="pq" style="width:100%;text-align:left" placeholder="Search exercise" value="${esc(p.q)}" oninput="S._pick.q=this.value;$('#plist').innerHTML=pickerBody();if(S._pick.sort==='az')$('#psort').textContent='Sorted '+(this.value?'by best match':'A–Z');GodFX.scan($('#plist'))" autocomplete="off"></div>
     <div class="row" style="gap:8px"><button class="chip ${p.eq.length?'on':''}" style="flex:1" onclick="eqSheet()">${I('dumbbell',15)} Equipment${p.eq.length?' · '+p.eq.length:''}</button><button class="chip ${p.mus.length?'on':''}" style="flex:1" onclick="musSheet()">${I('target',15)} Muscle${p.mus.length?' · '+p.mus.length:''}</button>
      <button class="ibtn" onclick="S._pick.sort=S._pick.sort==='az'?'rank':'az';render()" title="Sort">${I('swap',16)}</button></div>
-    <div class="dim" style="font-size:11px;font-weight:500;margin-top:6px">Sorted ${p.sort==='az'?'A–Z':'by rank'}</div></div>
+    <div class="dim" style="font-size:11px;font-weight:500;margin-top:6px"><span id="psort">Sorted ${p.sort==='rank'?'by rank':p.q?'by best match':'A–Z'}</span></div></div>
    <div class="body" id="plist">${pickerBody()}</div>`}
 function pickChoose(id){const p=S._pick;if(p.ctx==='calc'){S._cx=id;S._cw=null;S._cr=null;S._cxw=null;S._page=null;S.tab='ranks';S._sub='calc';render();return}
   if(p.ctx==='swap'&&Number.isInteger(p.swapIndex)){S._page=null;S._pick=null;doSwap(p.swapIndex,id)}
@@ -899,8 +910,8 @@ function ranksView(){
   if(sub==='body'){const open=S._mg;b=`<div class="bgwrap" style="margin:0 -8px 18px">${bodygraph({colorOf:muscleColor,onTap:"bgTap(event)"})}<div class="legend">${RANKS.map(r=>`<span><i style="background:${r.hex}"></i>${r.name.replace(' God','')}</span>`).join('')}</div></div>
     <div class="h3" style="margin:6px 2px 8px">Muscle rankings</div>
     ${MGROUPS.map(([g,ms])=>{const done=ms.filter(m=>muscleRating(m)).length;return `<div class="card" style="padding:12px 14px;margin-bottom:8px"><button class="between" style="width:100%" onclick="S._mg=S._mg==='${g}'?null:'${g}';render()"><span><b style="font-size:16px">${g}</b><div class="muted" style="font-size:12px">${done}/${ms.length} muscles ranked · ${musExercises(ms).length} exercises</div></span><span style="transition:transform .2s;${open===g?'transform:rotate(90deg)':''}">${I('right',18)}</span></button>
-      ${open===g?ms.map(m=>{const [bid,r]=muscleBest(m),k=r?rankFor(r):null,bl=bid&&S.lifts[bid],sg=!k&&musSuggest(m);
-        return `<div class="between" style="margin-top:10px;cursor:pointer" onclick="musRank('${m}')"><span class="row" style="gap:10px">${k?fx(k.rank,36,k.div):`<span class="ibtn" style="width:36px;height:36px">${I('dumbbell',15)}</span>`}<span><b>${MUSCLE_NAMES[m]}</b><div class="muted" style="font-size:12px">${bid?`${EXI[bid].n} · ${bl.w?bl.w+' lb × ':''}${bl.r}${EXI[bid].type==='time'?'s':bl.w?'':' reps'}`:sg?`Log ${sg} to rank`:''}</div></span></span><span class="row" style="gap:6px"><span style="font-weight:600;font-size:12px;color:${k?k.rank.hex:'var(--dim)'}">${k?k.rank.name+' '+k.div:'Unranked'}</span>${I('right',14)}</span></div>`}).join(''):''}</div>`}).join('')}`}
+      ${open===g?ms.map(m=>{const all=muscleLifts(m),[bid,r]=all[0]||[null,0],more=all.slice(1),k=r?rankFor(r):null,bl=bid&&S.lifts[bid],sg=!k&&musSuggest(m);
+        return `<div class="between" style="margin-top:10px;cursor:pointer" onclick="musRank('${m}')"><span class="row" style="gap:10px">${k?fx(k.rank,36,k.div):`<span class="ibtn" style="width:36px;height:36px">${I('dumbbell',15)}</span>`}<span><b>${MUSCLE_NAMES[m]}</b><div class="muted" style="font-size:12px">${bid?`${EXI[bid].n} · ${bl.w?bl.w+' lb × ':''}${bl.r}${EXI[bid].type==='time'?'s':bl.w?'':' reps'}`:sg?`Log ${sg} to rank`:''}</div>${more.length?`<div class="dim" style="font-size:12px;margin-top:2px">Also counted: ${more.slice(0,3).map(([x])=>EXI[x].n).join(', ')}${more.length>3?` and ${more.length-3} more`:''}</div>`:''}</span></span><span class="row" style="gap:6px"><span style="font-weight:600;font-size:12px;color:${k?k.rank.hex:'var(--dim)'}">${k?k.rank.name+' '+k.div:'Unranked'}</span>${I('right',14)}</span></div>`}).join(''):''}</div>`}).join('')}`}
   if(sub==='leagues')b=League.view();
   if(sub==='gallery')b=GodCards.html();
   if(sub==='calc')b=calcView();
@@ -1061,7 +1072,7 @@ function pageView(){
     b=`<div class="chips" style="margin-bottom:10px">${MEAS.map(([k,l])=>`<button class="chip ${met===k?'on':''}" onclick="S._met='${k}';render()">${l}</button>`).join('')}</div><div class="card">${lineChart(pts,met==='weight'?S.target:null)}</div>
      <div class="card"><div class="h3" style="margin-bottom:10px">Log measurements</div>${MEAS.map(([k,l,u])=>`<div class="field"><label>${l}</label><input id="m_${k}" type="number" inputmode="decimal" placeholder="${(last.find(h=>h[k])||{})[k]??''}"><span class="muted">${u}</span></div>`).join('')}
       <button class="btn" onclick="saveHealth()">Save</button></div>`}
-  if(p==='library'){const g=S._lgrp||'chest',q=(S._q||'').toLowerCase(),list=EXL.filter(e=>(q?e.n.toLowerCase().includes(q):e.group===g)&&(S._lloc!=='home'||e.home));
+  if(p==='library'){const g=S._lgrp||'chest',q=(S._q||'').toLowerCase(),list=EXL.filter(e=>(q?exMatch(e,q):e.group===g)&&(S._lloc!=='home'||e.home));if(q)list.sort((a,b)=>exScore(b,q)-exScore(a,q)||a.n.localeCompare(b.n));
     b=`<div class="field">${I('search',18)}<input id="libq" style="width:100%;text-align:left" placeholder="Search ${EXL.length} exercises" value="${esc(S._q||'')}" oninput="S._q=this.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const x=$('#libq');x&&(x.focus(),x.setSelectionRange(x.value.length,x.value.length))},250)"></div>
      <div class="chips" style="margin-bottom:8px">${['chest','back','shoulders','arms','legs','core'].map(k=>`<button class="chip ${g===k&&!q?'on':''}" onclick="S._lgrp='${k}';S._q='';render()">${k[0].toUpperCase()+k.slice(1)} · ${EXL.filter(e=>e.group===k).length}</button>`).join('')}</div>
      <div class="seg" style="margin-bottom:12px">${[['all','All'],['home','Home only']].map(([k,l])=>`<button class="${(S._lloc||'all')===k?'on':''}" onclick="S._lloc='${k}';render()">${l}</button>`).join('')}</div>
@@ -1102,6 +1113,7 @@ function render(){
   // keep the selected Ranks tab in view
   {const bar=$('#rchips'),on=bar?.querySelector('.on');if(on)bar.scrollLeft=on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2}
 }
+try{upgradeLifts()}catch(e){console.warn(e)}
 render();
 </script>
 <script>if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js')</script>
