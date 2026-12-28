@@ -5,6 +5,8 @@
 const MUS=['chest','shoulders','traps','biceps','triceps','forearms','core','back','glutes','quads','hams','calves'];
 const RL=[100.2,115.7,114.6,119.8,106.8,140.5]; // reference brightness of each original hue class
 const LO=.14,HI=.32;
+// the drawing has wide empty sides: show only the part with the two figures (same window as bodyfx.js)
+const FIT=`position:absolute;width:${1296/850*100}%;height:${864/840*100}%;left:${-216/850*100}%;top:${-8/840*100}%;`;
 let src=null,loading=null;const cache=new Map();
 function load(){if(src)return Promise.resolve(src);if(loading)return loading;
   const img=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
@@ -32,16 +34,17 @@ function paint(cols,glow){const {W,H,base,lab}=src,out=new ImageData(new Uint8Cl
 function key(cols,glow){return MUS.map(m=>cols[m]||'-').join()+'|'+MUS.filter(m=>glow.has(m)).join()}
 function fill(){document.querySelectorAll('canvas.bgraph:not([data-done])').forEach(cv=>{const k=cv.dataset.k,j=cache.get(k);if(!j)return;
   cv.width=j.width;cv.height=j.height;cv.getContext('2d').drawImage(j,0,0);cv.dataset.done=1;cv.style.opacity=1;
-  const gc=cv.nextElementSibling;if(j._glow&&gc&&gc.classList.contains('bgpulse')){gc.width=j.width;gc.height=j.height;gc.getContext('2d').drawImage(j._glow,0,0);gc.style.display='block'}})}
+  const gc=cv.parentNode.querySelector('.bgpulse');if(j._glow&&gc){gc.width=j.width;gc.height=j.height;gc.getContext('2d').drawImage(j._glow,0,0);gc.style.display='block'}
+  const gods=j._gods;if(window.BodyFX&&gods&&S.bodyFx!==false)BodyFX.mount(cv.parentNode,gods,src)})}
 // muscle under a tap on a bodygraph canvas (null if none)
 window.bodygraphHit=function(ev){if(!src)return null;const cv=ev.currentTarget,r=cv.getBoundingClientRect();
   const x=Math.floor((ev.clientX-r.left)/r.width*src.W),y=Math.floor((ev.clientY-r.top)/r.height*src.H);
   for(const [dx,dy] of [[0,0],[6,0],[-6,0],[0,6],[0,-6]]){const v=src.lab[(y+dy)*src.W+x+dx];if(v&&v!==255)return MUS[((v-1)/6)|0]}return null};
 // colorOf(muscle) -> rank hex or null (unranked = grey); glow: muscles to pulse (today's workout)
 window.bodygraph=function({colorOf=()=>null,glow=new Set(),onTap=''}={}){
-  const cols={};MUS.forEach(m=>cols[m]=colorOf(m)||null);const k=key(cols,glow);
-  setTimeout(()=>{if(cache.has(k))return fill();load().then(()=>{if(!cache.has(k)){if(cache.size>6)cache.delete(cache.keys().next().value);cache.set(k,paint(cols,glow))}fill()}).catch(()=>{})},0);
-  return `<div style="position:relative;width:100%;aspect-ratio:3/2;border-radius:12px;overflow:hidden">
-    <canvas class="bgraph" data-k="${k.replace(/"/g,'')}" ${onTap?`onclick="${onTap}"`:''} aria-label="Bodygraph" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .15s;${onTap?'cursor:pointer':''}"></canvas>${glow.size?`<canvas class="bgpulse" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;animation:bgpulse 1.8s ease-in-out infinite"></canvas>`:''}</div>`};
-const st=document.createElement('style');st.textContent='@keyframes bgpulse{0%,100%{opacity:.08}50%{opacity:.45}}';document.head.appendChild(st);
+  const cols={},gods={};MUS.forEach(m=>{cols[m]=colorOf(m)||null;const r=cols[m]&&RANKS.find(q=>q.hex===cols[m]);gods[m]=r?r.id:null});const k=key(cols,glow);
+  setTimeout(()=>{if(cache.has(k))return fill();load().then(()=>{if(!cache.has(k)){if(cache.size>6)cache.delete(cache.keys().next().value);const j=paint(cols,glow);j._gods=gods;cache.set(k,j)}fill()}).catch(()=>{})},0);
+  return `<div style="position:relative;width:100%;aspect-ratio:850/840;overflow:hidden">
+    <canvas class="bgraph" data-k="${k.replace(/"/g,'')}" ${onTap?`onclick="${onTap}"`:''} aria-label="Bodygraph" style="${FIT}opacity:0;transition:opacity .15s;${onTap?'cursor:pointer':''}"></canvas>${glow.size?`<canvas class="bgpulse" style="${FIT}display:none;pointer-events:none;animation:bgpulse 1.8s ease-in-out infinite"></canvas>`:''}</div>`};
+const st=document.createElement('style');st.textContent='@keyframes bgpulse{0%,100%{opacity:.08}50%{opacity:.45}}@keyframes bgpulsefx{0%,100%{opacity:0}50%{opacity:.09}}.fxon .bgraph{opacity:0!important}.fxon .bgpulse{animation-name:bgpulsefx!important}';document.head.appendChild(st);
 })();

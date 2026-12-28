@@ -87,7 +87,7 @@ b{font-weight:600}
 .bubble b{color:var(--c)}
 .coach.sm img{width:32px;height:32px}.coach.sm .bubble{font-size:13px;padding:8px 11px}
 /* lists are rows with a hairline, not boxes in boxes */
-.ex,.seat,.lb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.ex,.lb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
 .ex .t{flex:1;min-width:0}.ex .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
 .ex .t small{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
 .tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--muted);flex:none}
@@ -138,12 +138,14 @@ b{font-weight:600}
 .medal{width:100px;text-align:center;font-size:12px;font-weight:500;color:#d6d6da}
 .oc{margin:0 auto 8px;border-radius:22px;display:grid;place-items:center;color:#fff}
 .medal.lock{color:var(--dim)}.medal.lock .oc{filter:grayscale(1) brightness(.5)}
-.seat .p{width:20px;font-weight:500;text-align:center;color:var(--dim)}
-.seat .k{width:44px;height:44px;display:grid;place-items:center;color:var(--c);flex:none}
-.seat .w{flex:1;min-width:0}.seat .w b{display:block;font-size:15px;font-weight:500}.seat .w span{font-size:13px;color:var(--muted)}
-.lb.me b,.lb.me span{color:var(--c)}
-.zone{font-size:12px;font-weight:500;padding:12px 0 4px}
-.zone.up{color:var(--good)}.zone.down{color:var(--bad)}
+.lb .avatar,.lg-goals .avatar{width:34px;height:34px;font-size:13px;object-fit:cover;flex:none}
+.lb{gap:10px}.lb.me{margin:0 -12px;padding:13px 12px;width:auto;border-radius:14px;border-color:transparent;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.lg-i{width:20px;text-align:center;font-weight:500;color:var(--dim)}.lg-w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.lg-w small{color:var(--muted);font-weight:400}
+.lg-d{font-size:13px;color:var(--muted)}.lg-d.big{color:var(--warn,#ffc83d);font-weight:600}.lb>b{min-width:52px;text-align:right;font-weight:600}
+.lg-n{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.15}.lg-n span{font-size:15px;font-weight:400;letter-spacing:0;color:var(--muted)}.lg-p{font-size:22px;font-weight:600;line-height:1.6}
+.lg-top>b{display:block;margin-top:12px}.lg-top p{margin:4px 0 0;font-size:14px}
+.lg-goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lg-goals .card{margin:0;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}.lg-goals .card span.muted{display:block;font-size:13px}.lg-goals .bar{grid-column:1/-1}
+.lg-home{display:flex;align-items:center;gap:14px;width:100%;text-align:left}.lg-home b,.lg-home .muted{display:block}.lg-home .muted{font-size:13px;margin-top:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%}
 .fcoach{position:absolute;right:12px;bottom:calc(82px + var(--sb));z-index:30;display:flex;align-items:flex-end;gap:8px;cursor:pointer;animation:rise .3s ease}
@@ -193,9 +195,6 @@ b{font-weight:600}
 .gcard canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .3s}.gcard.in canvas{opacity:1}.gcard .art{left:11.145%;top:8.009%;width:77.711%;height:74.026%;border-radius:7px}.gcard:active{transform:scale(.97)}
 .gcard:not(.in)::before{content:"";position:absolute;inset:5%;border-radius:15px;background:#0e0e10;border:2px solid color-mix(in srgb,var(--k) 40%,transparent)}
 /* the monument page: carved black stone */
-.mon{position:relative;width:min(100%,330px);aspect-ratio:1;margin:0 auto 14px}
-.mon .st{position:absolute;inset:36%;display:grid;place-items:center;font-family:"Noto Serif JP",serif;font-size:62px;font-weight:600;color:#f4f4f5}
-.mon .m{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;display:grid;place-items:center;color:var(--c)}
 .reveal{position:absolute;inset:0;background:#050506;z-index:50;display:flex;flex-direction:column;align-items:center;padding:calc(48px + var(--st)) 20px calc(24px + var(--sb));text-align:center;animation:fade .3s;overflow:hidden}
 .reveal::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-220px;height:480px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 26%,transparent),transparent);opacity:0;transition:opacity .8s}
 .reveal.shown::before{opacity:1}
@@ -221,6 +220,7 @@ b{font-weight:600}
 <script src="godfx.js"></script>
 <script src="anatomy-shapes.js"></script>
 <script src="anatomy.js"></script>
+<script src="bodyfx.js"></script>
 <script src="bodygraph.js"></script>
 <script src="push-messages.js"></script>
 <script src="reminders.js"></script>
@@ -230,9 +230,10 @@ b{font-weight:600}
 <script src="cards.js"></script>
 <script src="planner.js"></script>
 <script src="plates.js"></script>
+<script src="league.js"></script>
 <script>
 /* ================= state ================= */
-const DEF={setup:false,step:0,name:'',sex:'m',heightFt:5,heightIn:8,bw:165,age:25,goal:'lean',target:150,exp:'int',days:[1,2,4,5],loc:'gym',
+const DEF={setup:false,bodyFx:true,step:0,name:'',sex:'m',heightFt:5,heightIn:8,bw:165,age:25,goal:'lean',target:150,exp:'int',days:[1,2,4,5],loc:'gym',
   plates:[45,35,25,10,5,2.5],bars:{bb:45,ez:25,tb:60,sm:25},plateMachines:{},
   lifts:{},history:[],sessions:[],last:{},splitIdx:0,plans:{},templates:{},active:null,skipped:{},overrides:{},
   health:[],goals:[],claimed:{},questsDone:0,xp:0,level:1,claimedLv:1,gems:0,prs:0,seat:null,seatTitle:'',tab:'home'};
@@ -404,7 +405,9 @@ function MEDALS(){
    ...T('qs','scroll','#2fe0b0',['Errand Runner','Guild Regular','Quest Board Veteran','Guild Legend'],[5,30,100,200],S.questsDone,'Quests:'),
    {id:'rk10',ic:'layers',col:'#5cc8ff',n:'Calibrated',req:'Rank 10 exercises',cur:ranked,v:10},
    {id:'pr10',ic:'crown',col:'#ff3b4e',n:'Breakthrough',req:'Hit 10 personal records',cur:S.prs,v:10},
-   {id:'seat',ic:'award',col:'#5cc8ff',n:'Great Power',req:'Claim a Seven Great Powers seat',cur:S.seat!=null?1:0,v:1}];
+   {id:'rudeus',ic:'award',col:'#5cc8ff',n:'Past the Quagmire',req:'Pass Rudeus in the league',cur:League.beat('Rudeus')?1:0,v:1},
+   {id:'orsted',ic:'award',col:'#2fe0b0',n:'Dragon Slayer',req:'Pass Orsted in the league',cur:League.beat('Orsted')?1:0,v:1},
+   ...(S.seat!=null?[{id:'seat',ic:'award',col:'#5cc8ff',n:'Great Power',req:'Claim a Seven Great Powers seat',cur:1,v:1}]:[])];
 }
 const medalArt=(m,s=72)=>`<div class="oc" style="--c:${m.col};width:${s}px;height:${s}px;color:color-mix(in srgb,var(--c) 70%,#fff);box-shadow:var(--hair);background:radial-gradient(90% 65% at 50% 112%,color-mix(in srgb,var(--c) 62%,transparent),transparent),linear-gradient(180deg,#1d1d20,#0c0c0e)">${I(m.ic,s*.4)}</div>`;
 
@@ -467,7 +470,7 @@ function homeView(){
   const pts=S.health.filter(h=>h.weight).map(h=>[h.t,h.weight]);if(!pts.length)pts.push([t,+S.bw]);
   const cur=pts.at(-1)[1],toGo=Math.round((cur-S.target)*10)/10;
   return `<div class="body home">
-    <button class="hero" onclick="S.tab='ranks';S._sub='seven';render()" aria-label="Seven Great Powers">${monumentScene(rf?rf.rank.seat:0)}
+    <button class="hero" onclick="S.tab='ranks';S._sub='rank';render()" aria-label="Your rank">${monumentScene(rf?rf.rank.seat:0)}
       <span class="hd"><span><span class="eyebrow">${greet}</span><br><b style="font-size:17px">${esc(S.name||'Disciple')}</b></span><span style="text-align:right"><span class="eyebrow">Adventurer</span><br><b style="font-size:17px">${guildRank()}-Rank</b></span></span>
       <span class="tx">${rf?`<span class="eyebrow">${seatName(rf.rank)}</span><div class="rk">${rf.rank.name} ${rf.div}<span class="jp">${rf.rank.jp}</span></div><span class="muted num" style="font-size:14px">Rating ${o} · ${100-rf.lp} LP to the next division</span>`:`<span class="eyebrow">Seven Great Powers</span><div class="rk">Unranked</div><span class="muted" style="font-size:14px">Rank one lift to light your crest on the monument.</span>`}</span></button>
     ${doneToday?`<div class="card"><div class="between"><div><div class="eyebrow">Today</div><div class="h2" style="margin-top:2px">${DAYNAME[doneToday.type]||'Workout'} complete</div></div><span style="color:var(--good)">${I('check',28)}</span></div><p class="muted" style="margin-top:6px;font-size:13px">${doneToday.items.reduce((a,i)=>a+i.sets.length,0)} sets · +${doneToday.xp} XP${doneToday.ups?` · ${doneToday.ups} rank-ups`:''}</p></div>`
@@ -475,6 +478,7 @@ function homeView(){
         <div class="chips" style="margin:12px 0">${[...glow].map(m=>`<span class="chip">${MUSCLE_NAMES[m]}</span>`).join('')}</div>
         <div class="row"><button class="btn ghost" style="flex:1" onclick="S.tab='plan';S._sel=null;render()">View plan</button><button class="btn" style="flex:1.3" onclick="startWorkout()">${I('play',16)} Start</button></div></div>`
      :`<div class="card"><div class="eyebrow">Today</div><div class="h2" style="margin-top:2px">Rest day</div><p class="muted" style="margin-top:6px;font-size:13px">Next: ${nextTrainingLabel()}</p></div>`}
+    ${League.home()}
     <div class="between" style="margin:22px 2px 6px"><div class="h3">Your body</div><span class="muted" style="font-size:13px">${Math.round(bodyStrength()*100)}% of god strength</span></div>
     <div class="bgwrap" style="margin:0 -8px 24px">${bodygraph({colorOf:muscleColor,glow,onTap:"bgTap(event,1)"})}
       <div class="legend" style="margin-top:8px">${RANKS.map(r=>`<span><i style="background:${r.hex}"></i>${r.name.replace(' God','')}</span>`).join('')}</div></div>
@@ -650,13 +654,13 @@ function finishWorkout(){
   if(!items.length){toast('Check off at least one set first');return}
   const sets=items.reduce((n,i)=>n+i.sets.length,0),xp=40+sets*6+a.ups*50+a.prs*20;
   for(const it of items){const src=a.items.find(x=>x.id===it.id),prev=S.last[it.id],miss=it.sets.some(s=>s.r<src.lo);S.last[it.id]={sets:it.sets,t:Date.now(),missed:miss&&!!prev?.missedOnce,missedOnce:miss}}
-  const planned=planFor(Date.now());if(planned&&planned.type===a.type)S.splitIdx++;
+  const was=League.place(),planned=planFor(Date.now());if(planned&&planned.type===a.type)S.splitIdx++;
   S.sessions.push({t:Date.now(),type:a.type,items,xp,ups:a.ups,prs:a.prs});addXP(xp);S.gems+=5;S.active=null;S.bestStreak=Math.max(S.bestStreak||0,curStreak());save();
   const vol=items.reduce((n,i)=>n+i.sets.reduce((m,s)=>m+s.w*s.r,0),0);
-  S.tab='home';render();
+  const pass=League.passed(was);S.tab='home';render();
   sheet(`<div style="text-align:center"><div class="coach" style="justify-content:center;text-align:left"><img src="${COACH_IMG}" alt=""><div class="bubble">Well done, ${esc(S.name||'disciple')}. That's how gods are made.</div></div>
    <div class="h1" style="margin-top:16px">Workout complete</div>
-   <div class="row" style="justify-content:center;gap:8px;margin:14px 0;flex-wrap:wrap"><span class="pill">${sets} sets</span><span class="pill">${vol.toLocaleString()} lb volume</span><span class="pill">+${xp} XP</span>${a.ups?`<span class="pill">${a.ups} rank-ups</span>`:''}${a.prs?`<span class="pill">${a.prs} PRs</span>`:''}</div>
+   <div class="row" style="justify-content:center;gap:8px;margin:14px 0;flex-wrap:wrap"><span class="pill">${sets} sets</span><span class="pill">${vol.toLocaleString()} lb volume</span><span class="pill">+${xp} XP</span>${a.ups?`<span class="pill">${a.ups} rank-ups</span>`:''}${a.prs?`<span class="pill">${a.prs} PRs</span>`:''}</div>${pass?`<p style="font-weight:600;margin:0 0 16px">${pass}</p>`:''}
    <button class="btn" onclick="closeSheet()">Done</button></div>`);
   window.vrtxSend&&vrtxSend();
 }
@@ -701,23 +705,6 @@ function removeRankedSet(i){
 }
 
 /* ================= RANKS ================= */
-const PW={tech:['Technique God','technique','#5cc8ff'],dragon:['Dragon God','dragon','#2fe0b0'],fight:['Fighting God','fighting','#ffc83d'],demon:['Demon God','demon','#ff3b4e'],death:['Death God','death','#9a6bff'],sword:['Sword God','sword','#cfe0f5'],north:['North God','north','#ff8f3a'],quag:['Quagmire','pendant','#59b9f9']};
-const K418=[['tech','Laplace','Missing',999],['dragon','Orsted','Active',995],['fight','Fighting God Armor','Missing',990],['demon','Laplace','Sealed',985],['death','Randolph Marianne','Active',960],['sword','Gal Farion','Active',950],['north','Kalman III','Active',940]];
-const K430=[['tech','Laplace','Missing',999],['dragon','Orsted','Active',995],['fight','Fighting God Armor','Retained',990],['demon','Laplace','Sealed',985],['death','Randolph Marianne','Active',960],['sword','Gino Britz','Active',955],['quag','Rudeus Greyrat','Active',945]];
-function seats(era){const b=(era==='k430'?K430:K418).map(r=>r.slice());if(S.seat!=null){const p=b[S.seat];b[S.seat]=['me',S.name||'You','Defeated '+p[1],bestRating(),p[0]]}return b}
-const pw=k=>k==='me'?[S.seatTitle||'Your Title','me','#5cc8ff']:PW[k];
-const glyph=(g,s)=>g==='me'?`<b style="font-size:${s*.6}px">${esc((S.seatTitle||S.name||'?')[0])}</b>`:emblem(g,s,'currentColor');
-function monument(rows){return `<div class="mon"><div class="st">7</div>${rows.map((r,i)=>{const a=-Math.PI/2+i*2*Math.PI/7,p=pw(r[0]);return `<div class="m" style="--c:${p[2]};left:${50+38*Math.cos(a)}%;top:${50+38*Math.sin(a)}%">${glyph(p[1],60)}</div>`}).join('')}</div>`}
-function seatRow(r,i){const p=pw(r[0]),me=r[0]==='me',can=!me&&S.seat==null&&i>=4&&bestRating()>=r[3];
-  return `<div class="seat" style="--c:${p[2]}"><span class="p">${i+1}</span><span class="k">${glyph(p[1],38)}</span><span class="w"><b>${esc(p[0])}</b><span>${esc(r[1])} · ${me?'You':r[2]}</span></span>
-   ${i>=4&&!me?`<button class="btn sm ${can?'':'ghost'}" style="padding:8px 10px;font-size:12px" ${can?`onclick="challenge(${i})"`:'disabled'}>${can?'Challenge':I('lock',14)+' '+r[3]}</button>`:i<4&&!me?'<span class="tag">Upper</span>':''}</div>`}
-function challenge(i){const r=seats(S._era||'k418')[i],p=pw(r[0]);
-  sheet(`<div style="text-align:center;color:${p[2]}">${emblem(p[1],60,'currentColor')}</div><div class="h2" style="text-align:center;margin-top:8px">Challenge the ${p[0]}</div>
-   <p class="muted" style="text-align:center;margin:6px 0 14px;font-size:14px">Your best rating is <b style="color:#fff">${bestRating()}</b>. ${esc(r[1])} holds seat ${i+1} at <b style="color:#fff">${r[3]}</b>. Win, and the seat and its title are yours.</p>
-   <div class="field"><label>Your title</label><input id="ttl" maxlength="18" placeholder="Quagmire" style="width:150px"></div>
-   <button class="btn" onclick="claimSeat(${i})">Claim seat ${i+1}</button>`)}
-function claimSeat(i){const r=seats(S._era||'k418')[i];S.seat=i;S.seatTitle=$('#ttl').value.trim()||'Quagmire';save();closeSheet();render();
-  reveal({title:'You defeated '+esc(r[1]),sub:esc(S.seatTitle),rank:RANKS[6-i],top:`Seat ${i+1} of the Seven Great Powers`,btn:'Take your seat'})}
 /* ---------- rank bookkeeping shared by workouts and the calculator ---------- */
 // apply one set at time t; returns {r, up, isPR, nr, first}
 function applySet(e,w,reps,t){
@@ -897,7 +884,7 @@ function musSheet(){const p=S._pick;const tile=m=>`<button class="opt ${p.mus.in
 
 /* ---------- RANKS tab ---------- */
 function ranksView(){
-  const sub=S._sub||'rank',o=overall(),rf=o?rankFor(o):null,nRanked=Object.keys(S.lifts).length;let b='';
+  const sub=S._sub==='seven'?'leagues':S._sub||'rank',o=overall(),rf=o?rankFor(o):null,nRanked=Object.keys(S.lifts).length;let b='';
   if(sub==='rank'){
     const pos=o?Math.max(1,Math.round(topPct(o)/100*1000000)):null,ranked=Object.entries(S.lifts).filter(([id])=>EXI[id]).sort((a,b)=>b[1].rating-a[1].rating);
     b=`${rf?`<div class="seal">${fx(rf.rank,250,rf.div)}
@@ -914,11 +901,7 @@ function ranksView(){
     ${MGROUPS.map(([g,ms])=>{const done=ms.filter(m=>muscleRating(m)).length;return `<div class="card" style="padding:12px 14px;margin-bottom:8px"><button class="between" style="width:100%" onclick="S._mg=S._mg==='${g}'?null:'${g}';render()"><span><b style="font-size:16px">${g}</b><div class="muted" style="font-size:12px">${done}/${ms.length} muscles ranked · ${musExercises(ms).length} exercises</div></span><span style="transition:transform .2s;${open===g?'transform:rotate(90deg)':''}">${I('right',18)}</span></button>
       ${open===g?ms.map(m=>{const [bid,r]=muscleBest(m),k=r?rankFor(r):null,bl=bid&&S.lifts[bid],sg=!k&&musSuggest(m);
         return `<div class="between" style="margin-top:10px;cursor:pointer" onclick="musRank('${m}')"><span class="row" style="gap:10px">${k?fx(k.rank,36,k.div):`<span class="ibtn" style="width:36px;height:36px">${I('dumbbell',15)}</span>`}<span><b>${MUSCLE_NAMES[m]}</b><div class="muted" style="font-size:12px">${bid?`${EXI[bid].n} · ${bl.w?bl.w+' lb × ':''}${bl.r}${EXI[bid].type==='time'?'s':bl.w?'':' reps'}`:sg?`Log ${sg} to rank`:''}</div></span></span><span class="row" style="gap:6px"><span style="font-weight:600;font-size:12px;color:${k?k.rank.hex:'var(--dim)'}">${k?k.rank.name+' '+k.div:'Unranked'}</span>${I('right',14)}</span></div>`}).join(''):''}</div>`}).join('')}`}
-  if(sub==='leagues'){
-    if(nRanked<PLACE)b=`<div class="card" style="border-color:color-mix(in srgb,var(--accent) 50%,transparent)"><div class="h2">Unlock rank leagues</div><p class="muted" style="margin:4px 0 14px">Rank ${PLACE-nRanked} more exercises to join a league.</p>${placementsHex()}<button class="btn" style="margin-top:14px" onclick="S._sub='calc';render()">Rank exercises</button></div>`;
-    else{const me=o,names=['Paul','Zenith','Eris','Ruijerd','Sylphie','Roxy','Ghislaine','Norn','Cliff','Zanoba'];const rows=names.map((n,i)=>({n,p:Math.max(0,Math.round(me+150-i*32+((n.length*37)%25)))}));rows.push({n:(S.name||'You')+' (you)',p:me,me:1});rows.sort((a,b)=>b.p-a.p);
-      b=`<div class="card row">${fx(rf.rank,52,rf.div)}<div><b style="color:${rf.rank.hex}">${rf.rank.name} League</b><div class="muted" style="font-size:12px">Resets Sunday · top 3 promote · bottom 2 demote</div></div></div>
-       ${rows.map((r,i)=>(i===3?'<div class="zone up">Promotion zone</div>':'')+(i===rows.length-2?'<div class="zone down">Demotion zone</div>':'')+`<div class="lb ${r.me?'me':''}"><span style="width:20px;text-align:center;font-weight:600;color:var(--dim)">${i+1}</span><span class="avatar" style="width:30px;height:30px;font-size:12px">${esc(r.n[0])}</span><span style="flex:1;font-weight:500">${esc(r.n)}</span><span class="num" style="font-weight:600;font-size:13px;color:${rankFor(Math.max(1,r.p)).rank.hex}">${r.p}</span></div>`).join('')}`}}
+  if(sub==='leagues')b=League.view();
   if(sub==='gallery')b=GodCards.html();
   if(sub==='calc')b=calcView();
   if(sub==='analysis'){
@@ -939,13 +922,8 @@ function ranksView(){
        <div class="legend" style="justify-content:flex-start;margin-top:10px">${counts.filter(c=>c[1]).map(([rk,n])=>`<span><i style="background:${rk.hex}"></i>${rk.name.replace(' God','')} ${n}</span>`).join('')}</div></div></div></div>`;
   }
   if(sub==='guide')b=rankGuide();
-  if(sub==='seven'){const era=S._era||'k418',rows=seats(era);
-    b=`<div class="seg" style="margin-bottom:6px">${[['k418','Year K418'],['k430','Year K430']].map(([k,l])=>`<button class="${era===k?'on':''}" onclick="S._era='${k}';render()">${l}</button>`).join('')}</div>${monument(rows)}
-     <div class="eyebrow" style="margin:4px 0 6px">Upper ranks</div>${rows.slice(0,4).map((r,i)=>seatRow(r,i)).join('')}
-     <div class="eyebrow" style="margin:12px 0 6px">Lower ranks · challengeable</div>${rows.slice(4).map((r,i)=>seatRow(r,i+4)).join('')}
-     <p class="dim" style="font-size:12px;margin-top:8px">Your best lift rating: <b style="color:#fff">${bestRating()}</b>. Beat a lower seat's rating to challenge it.</p>`}
   return `<div class="top"><div><div class="eyebrow">Seven Great Powers</div><div class="h2">Ranks</div></div>${rf?`<span class="row" style="gap:6px">${fx(rf.rank,36,rf.div)}<b style="color:${rf.rank.hex};font-size:13px">${rf.rank.name.replace(' God','')} ${rf.div}</b></span>`:''}</div>
-   <div style="padding:0 18px 12px"><div class="chips" id="rchips">${[['rank','Your Rank'],['guide','Rank Guide'],['body','Bodygraph'],['leagues','Leagues'],['gallery','Gallery'],['calc','Calculator'],['analysis','Analysis'],['seven','Seven Powers']].map(([k,l])=>`<button class="chip ${sub===k?'on':''}" onclick="S._sub='${k}';render()">${l}</button>`).join('')}</div></div>
+   <div style="padding:0 18px 12px"><div class="chips" id="rchips">${[['rank','Your Rank'],['guide','Rank Guide'],['body','Bodygraph'],['leagues','Leagues'],['gallery','Gallery'],['calc','Calculator'],['analysis','Analysis']].map(([k,l])=>`<button class="chip ${sub===k?'on':''}" onclick="S._sub='${k}';render()">${l}</button>`).join('')}</div></div>
    <div class="body">${b}</div>`;
 }
 
@@ -1057,6 +1035,9 @@ function pageView(){
      <div class="field"><label>Target weight</label><input type="number" inputmode="decimal" value="${S.target}" onchange="S.target=+this.value||S.target;save()"><span class="muted">lb</span></div>
      <div class="field"><label>Age</label><input type="number" value="${S.age}" onchange="S.age=+this.value||S.age;save()"></div>
      <div class="seg" style="margin-bottom:16px">${[['m','Male'],['f','Female']].map(([k,l])=>`<button class="${S.sex===k?'on':''}" onclick="S.sex='${k}';save();render()">${l}</button>`).join('')}</div>
+     <label>Body style</label>
+     <div class="seg" id="bodyStyle">${[[true,'Animated'],[false,'Normal']].map(([k,l])=>`<button class="${(S.bodyFx!==false)===k?'on':''}" onclick="S.bodyFx=${k};save();render()">${l}</button>`).join('')}</div>
+     <div class="muted" style="font-size:12px;margin:6px 0 16px">Animated shows each god's power on your muscles. Normal is just the colors.</div>
      <div class="eyebrow" style="margin:4px 0 8px">Training</div>
      <div class="field"><label>Goal</label><select onchange="S.goal=this.value;S.plans={};save();render()">${[['lean','Build lean muscle'],['strength','Get stronger'],['fat','Lose fat'],['recomp','Recomp']].map(([k,l])=>`<option value="${k}" ${S.goal===k?'selected':''}>${l}</option>`).join('')}</select></div>
      <div class="field"><label>Experience</label><select onchange="S.exp=this.value;S.plans={};save();render()">${[['beg','Beginner'],['int','Intermediate'],['adv','Advanced']].map(([k,l])=>`<option value="${k}" ${S.exp===k?'selected':''}>${l}</option>`).join('')}</select></div>

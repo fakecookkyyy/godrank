@@ -1,7 +1,7 @@
 // Godrank offline cache: app shell precached, everything else (fonts) cached on first use.
 importScripts('push-messages.js');
-const V='godrank-v29';
-const SHELL=['./','index.html','manifest.webmanifest','badges.js','godfx.js','anatomy-shapes.js','anatomy.js','bodygraph.js','push-messages.js','reminders.js','vrtx.js','exercises.js','figures.js','cards.js','planner.js','plates.js',
+const V='godrank-v30';
+const SHELL=['./','index.html','manifest.webmanifest','badges.js','godfx.js','anatomy-shapes.js','anatomy.js','bodyfx.js','bodygraph.js','push-messages.js','reminders.js','vrtx.js','exercises.js','figures.js','cards.js','league.js','planner.js','plates.js',
   'assets/monument/stone.jpg',...[1,2,3,4,5,6,7].map(n=>`assets/monument/seat${n}.jpg`),'assets/figures/sheet.webp','assets/figures/sheet-m.webp','assets/anatomy.jpg','assets/ranks/north.jpg','assets/ranks/sword.jpg','assets/ranks/death.jpg','assets/ranks/demon.jpg','assets/ranks/fighting.jpg','assets/ranks/dragon.jpg','assets/ranks/technique.jpg','assets/ranks/multi.jpg','assets/bodygraph/base.jpg','assets/bodygraph/labels.png','assets/rudeus.jpg','assets/icons/icon-180.png','assets/icons/icon-192.png','assets/icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='godrank-state').map(k=>caches.delete(k)))));self.clients.claim()});
